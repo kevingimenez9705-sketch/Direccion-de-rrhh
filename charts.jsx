@@ -731,16 +731,21 @@ function RotacionLines({ series, xLabels, activeId, onSelect, fmtPct }) {
   for (let k = 1; k < ends.length; k++) if (ends[k].y - ends[k - 1].y < 14) ends[k].y = ends[k - 1].y + 14;
 
   function onMove(e) {
+    // Coordenadas del puntero en unidades del viewBox (con getScreenCTM, que contempla el
+    // centrado del SVG cuando la altura máxima lo achica y le deja márgenes a los costados).
     const svg = e.currentTarget.ownerSVGElement;
-    const r = svg.getBoundingClientRect();
-    const scale = r.width / W;
-    const vx = (e.clientX - r.left) / scale;
+    const ctm = svg.getScreenCTM();
+    if (!ctm) return;
+    const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
+    const vx = pt.matrixTransform(ctm.inverse()).x;
     const i = n > 1 ? Math.max(0, Math.min(n - 1, Math.round((vx - padL) / xStep))) : 0;
     setHi(i);
     const rows = series.filter(s => s.values[i]).sort((a, b) => b.values[i].v - a.values[i].v)
       .map(s => ({ value: fmtPct(s.values[i].v), label: s.isTotal ? s.label : s.values[i].who, color: s.color }));
+    const anchor = svg.createSVGPoint(); anchor.x = X(i); anchor.y = padT + 16;
+    const sp = anchor.matrixTransform(ctm);
     const wr = wrapRef.current.getBoundingClientRect();
-    showAt(r.left - wr.left + X(i) * scale, r.top - wr.top + padT * scale + 20, { title: xLabels[i], rows });
+    showAt(sp.x - wr.left, sp.y - wr.top, { title: xLabels[i], rows });
   }
   function onLeave() { setHi(null); hide(); }
 
@@ -760,7 +765,8 @@ function RotacionLines({ series, xLabels, activeId, onSelect, fmtPct }) {
             <g key={s.id} style={{ opacity: dim ? 0.22 : 1, transition: 'opacity 200ms ease', cursor: onSelect && !s.isTotal ? 'pointer' : 'default' }}
               onClick={() => onSelect && !s.isTotal && onSelect(s)}>
               <path d={pathOf(s)} fill="none" stroke={s.color} strokeWidth={s.isTotal ? 3 : (activeId === s.id ? 3.2 : 2.2)}
-                strokeDasharray={s.isTotal ? '6 5' : ''} strokeLinejoin="round" strokeLinecap="round" pathLength="1" className="viz-draw"
+                strokeDasharray={s.isTotal ? '7 5' : undefined} strokeLinejoin="round" strokeLinecap="round"
+                pathLength={s.isTotal ? undefined : 1} className={s.isTotal ? 'viz-fade' : 'viz-draw'}
                 style={{ animationDelay: `${si * 80}ms` }} />
               {s.values.map((p, i) => p && (
                 <circle key={i} cx={X(i)} cy={Y(p.v)} r={hi === i ? 5 : 3.5} fill={bg} stroke={s.color} strokeWidth="2" style={{ transition: 'r 150ms ease' }} />
@@ -778,7 +784,7 @@ function RotacionLines({ series, xLabels, activeId, onSelect, fmtPct }) {
         {xLabels.map((l, i) => (
           <text key={i} x={X(i)} y={H - 8} fontSize="11" textAnchor="middle" fill={t.axis} fontWeight={hi === i ? 700 : 400}>{l}</text>
         ))}
-        <rect x={padL - 30} y={padT} width={innerW + 60} height={innerH} fill="transparent" onPointerMove={onMove} onPointerLeave={onLeave} style={{ pointerEvents: 'all' }} />
+        <rect x={0} y={0} width={W} height={H} fill="transparent" onPointerMove={onMove} onPointerLeave={onLeave} style={{ pointerEvents: 'all' }} />
       </svg>
       <ChartTip tip={tip} />
     </div>
