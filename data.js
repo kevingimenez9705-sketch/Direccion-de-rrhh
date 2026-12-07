@@ -1301,13 +1301,14 @@ window.SECTOR_DATA = {
       kpis: [
         { label:'Altas acumuladas', value:"4.459" },
         { label:'Altas — mes activo', value:"179" },
-        { label:'No presentes — mes activo', value:'S/D', delta:{ dir:'neutral', text:'Sin listado nominal de Nov 2026' } },
+        { label:'No presentes — mes activo', value:"0 (0.0%)" },
       ],
       charts: [
         { type:'line', title:'Altas por mes', sub:'May 2025 – Nov 2026 · total del período', data: [{ x:"May 25", y:285 }, { x:"Jun 25", y:188 }, { x:"Jul 25", y:255 }, { x:"Ago 25", y:220 }, { x:"Sep 25", y:267 }, { x:"Oct 25", y:206 }, { x:"Nov 25", y:142 }, { x:"Dic 25", y:326 }, { x:"Ene 26", y:281 }, { x:"Feb 26", y:234 }, { x:"Mar 26", y:352 }, { x:"Abr 26", y:304 }, { x:"May 26", y:296 }, { x:"Jun 26", y:240 }, { x:"Jul 26", y:182 }, { x:"Ago 26", y:229 }, { x:"Sep 26", y:144 }, { x:"Oct 26", y:129 }, { x:"Nov 26", y:179 }], wide:true, full:true },
         { type:'bar',  title:'Altas por gerencia — mes activo', sub:'Cantidad de altas · Noviembre 2026 (tabla de rotación)', data: [{ x:"Marcelo Biurra", y:26 }, { x:"Gustavo Cabrera", y:43 }, { x:"Agustín Sbampato", y:12 }, { x:"Sebastián Calderón", y:72 }, { x:"Lucía Vélez", y:26 }, { x:"Otros", y:0 }], matchKind:'gerencia-mes' },
         { type:'donut', title:'Distribución de altas por gerencia', sub:'Acumulado del período completo · "Otros" = regionales que ya no est\u00e1n activos', center:"4.459", data: [{ label:"Marcelo Biurra", value:1060 }, { label:"Gustavo Cabrera", value:887 }, { label:"Agustín Sbampato", value:608 }, { label:"Ivo Pisaniello", value:220 }, { label:"Sebastián Calderón", value:176 }, { label:"Lucía Vélez", value:257 }, { label:"Otros", value:1251 }], matchKind:'gerencia-total' },
         { type:'hbar', title:'Top 5 zonales con más altas', sub:'', data: [], matchKind:'top5-zonales' },
+        { type:'bar', title:'No presentes por gerencia — mes activo', sub:'Noviembre 2026 · las altas de la tabla de rotación ya son netas', data: [{ x:"Marcelo Biurra", y:0 }, { x:"Gustavo Cabrera", y:0 }, { x:"Agustín Sbampato", y:0 }, { x:"Sebastián Calderón", y:0 }, { x:"Lucía Vélez", y:0 }, { x:"Otros", y:0 }], matchKind:'no-presentes-gerencia' },
               ],
     },
   },
@@ -1568,13 +1569,14 @@ window.SECTOR_DATA = {
       kpis: [
         { label:'Altas acumuladas', value:"3.560" },
         { label:'Altas — mes activo', value:"137" },
-        { label:'No presentes — mes activo', value:'S/D', delta:{ dir:'neutral', text:'Sin listado nominal de Nov 2026' } },
+        { label:'No presentes — mes activo', value:"0 (0.0%)" },
       ],
       charts: [
         { type:'line', title:'Altas por mes', sub:'May 2025 – Nov 2026 · total del período', data: [{ x:"May 25", y:48 }, { x:"Jun 25", y:124 }, { x:"Jul 25", y:207 }, { x:"Ago 25", y:232 }, { x:"Sep 25", y:182 }, { x:"Oct 25", y:120 }, { x:"Nov 25", y:64 }, { x:"Dic 25", y:388 }, { x:"Ene 26", y:220 }, { x:"Feb 26", y:160 }, { x:"Mar 26", y:289 }, { x:"Abr 26", y:183 }, { x:"May 26", y:220 }, { x:"Jun 26", y:216 }, { x:"Jul 26", y:223 }, { x:"Ago 26", y:228 }, { x:"Sep 26", y:149 }, { x:"Oct 26", y:170 }, { x:"Nov 26", y:137 }], wide:true, full:true },
         { type:'bar',  title:'Altas por gerencia — mes activo', sub:'Cantidad de altas · Noviembre 2026 (tabla de rotación)', data: [{ x:"Facundo Aramburo", y:40 }, { x:"Federico Gómez", y:33 }, { x:"Gustavo Gómez", y:64 }], matchKind:'gerencia-mes' },
         { type:'donut', title:'Distribución de altas por gerencia', sub:'Acumulado del período completo', center:"3.560", data: [{ label:"Facundo Aramburo", value:1615 }, { label:"Federico Gómez", value:1244 }, { label:"Gustavo Gómez", value:701 }], matchKind:'gerencia-total' },
         { type:'hbar', title:'Top 5 zonales con más altas', sub:'', data: [], matchKind:'top5-zonales' },
+        { type:'bar', title:'No presentes por gerencia — mes activo', sub:'Noviembre 2026 · las altas de la tabla de rotación ya son netas', data: [{ x:"Facundo Aramburo", y:0 }, { x:"Federico Gómez", y:0 }, { x:"Gustavo Gómez", y:0 }], matchKind:'no-presentes-gerencia' },
               ],
     },
   },
