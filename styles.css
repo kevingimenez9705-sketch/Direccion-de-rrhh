@@ -1883,3 +1883,6 @@ a.export-opt, a.back-btn { text-decoration: none; }
 .rotan-table tr.is-total { cursor: default; font-weight: 700; }
 .rotan-table td.up { color: var(--viz-bad); }
 .rotan-table td.down { color: var(--viz-good); }
+.rotan-toggle { display: flex; justify-content: center; gap: 8px; margin: 2px 0 8px; }
+.rotan-table tr.is-aper td { color: var(--text-3); font-size: 11.5px; cursor: default; }
+.rotan-table tr.is-aper { cursor: default; }

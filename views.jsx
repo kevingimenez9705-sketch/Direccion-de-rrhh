@@ -841,7 +841,28 @@ function RotacionPanel({ sector, monthIdx, matchLabel, selectedName, onSelect })
 function RotacionAnualPanel({ sector, monthIdx, matchLabel, onSelect, onSelectAll }) {
   const list = window.GERENCIAS[sector.id] || [];
   const meses = window.MONTHS.filter((m, i) => i <= monthIdx && window.ROTACION?.[sector.id]?.[m.key]);
+  // "Sin aperturas": las altas en locales nuevos ("Aper") son expansión, no reemplazo de bajas;
+  // se restan de las altas antes de calcular la rotación (la dotación queda igual).
+  const [sinAper, setSinAper] = useState(false);
   if (meses.length < 2) return null;
+  // Altas por aperturas de una regional (label) o de la marca (null) en el mes; null = sin dato.
+  // Si el mes solo tiene el total del informe YTD, no hay detalle por regional.
+  const aperDe = (m, label) => {
+    const tot = aperturasMes(sector.id, m.key);
+    if (!tot) return null;
+    if (label == null) return tot.n;
+    if (tot.fuente === 'informe' && tot.n > 0) return null;
+    return aperturasMes(sector.id, m.key, label)?.n ?? 0;
+  };
+  const rotDe = (m, rows, label) => {
+    const st = rotacionStats(rows, null);
+    if (!st || !sinAper) return st?.rot ?? null;
+    const a = aperDe(m, label);
+    if (a == null) return null;
+    const dotProm = (st.dotIni + st.dotFin) / 2;
+    return dotProm > 0 ? ((Math.max(0, st.altas - a) + st.bajas) / 2) / dotProm * 100 : null;
+  };
+  const faltaDetalle = sinAper && meses.some(m => { const t = aperturasMes(sector.id, m.key); return !t || (t.fuente === 'informe' && t.n > 0); });
   const regionalDe = label => { const g = list.find(x => x.matchLabel === label); return g ? raizRegional(list, g).key : label; };
   const byId = new Map();
   meses.forEach((m, i) => (window.ROTACION[sector.id][m.key] || []).forEach(r => {
@@ -849,16 +870,19 @@ function RotacionAnualPanel({ sector, monthIdx, matchLabel, onSelect, onSelectAl
     if (!byId.has(id)) byId.set(id, { id, labels: new Set(), values: Array(meses.length).fill(null) });
     const ser = byId.get(id);
     ser.labels.add(r.x); ser.last = r.x;
-    ser.values[i] = { v: rotacionStats([r], null).rot, who: r.x };
+    const v = rotDe(m, [r], r.x);
+    ser.values[i] = v == null ? null : { v, who: r.x };
   }));
   const regs = [...byId.values()].map(x => ({ ...x, label: x.last, short: nombreCorto(x.last), color: colorGerencia(sector.id, x.last) }));
   const total = { id: 'total', isTotal: true, label: `Total ${sector.name}`, short: 'Total marca', color: null,
-    values: meses.map(m => ({ v: rotacionStats(window.ROTACION[sector.id][m.key], null).rot, who: `Total ${sector.name}` })) };
+    values: meses.map(m => { const v = rotDe(m, window.ROTACION[sector.id][m.key], null); return v == null ? null : { v, who: `Total ${sector.name}` }; }) };
   const active = regs.find(x => x.labels.has(matchLabel));
   const xLabels = meses.map(mesShortXY);
-  const ult = total.values[total.values.length - 1].v;
-  const prom = total.values.reduce((a, p) => a + p.v, 0) / total.values.length;
-  const pico = total.values.reduce((b, p, i) => (p.v > total.values[b].v ? i : b), 0);
+  const tv = total.values.map((p, i) => p && { ...p, i }).filter(Boolean);
+  const ult = tv.length ? tv[tv.length - 1].v : null;
+  const prom = tv.length ? tv.reduce((a, p) => a + p.v, 0) / tv.length : null;
+  const pico = tv.length ? tv.reduce((b, p) => (p.v > b.v ? p : b)).i : 0;
+  const aperMes = meses.map(m => aperDe(m, null));
   // Tabla: rotación de cada regional por mes + promedio del período.
   const promDe = ser => { const v = ser.values.filter(Boolean).map(p => p.v); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; };
   const filas = [...regs].sort((a, b) => (promDe(b) ?? 0) - (promDe(a) ?? 0));
@@ -867,10 +891,14 @@ function RotacionAnualPanel({ sector, monthIdx, matchLabel, onSelect, onSelectAl
     <div className="chart-card chart-card--wide viz-panel">
       <div className="viz-title">Rotación · {meses.length} meses</div>
       <div className="viz-panel-sub">{mesLabelFor(meses[0])} – {mesLabelFor(meses[meses.length - 1])} · {sector.name} por gerencia</div>
+      <div className="rotan-toggle" role="group" aria-label="Altas por aperturas">
+        <button type="button" className={'rotan-chip' + (!sinAper ? ' is-active' : '')} aria-pressed={!sinAper} onClick={() => setSinAper(false)}>Con aperturas</button>
+        <button type="button" className={'rotan-chip' + (sinAper ? ' is-active' : '')} aria-pressed={sinAper} onClick={() => setSinAper(true)}>Sin aperturas (solo reemplazo)</button>
+      </div>
       <div className="rotan-kpis">
         <div><span>Último mes</span><strong>{fmtPct(ult)}</strong></div>
         <div><span>Promedio del período</span><strong>{fmtPct(prom)}</strong></div>
-        <div><span>Pico</span><strong>{fmtPct(total.values[pico].v)}</strong><em>{xLabels[pico]}</em></div>
+        <div><span>Pico</span><strong>{fmtPct(total.values[pico]?.v)}</strong><em>{xLabels[pico]}</em></div>
       </div>
       <window.RotacionLines series={[...regs, total]} xLabels={xLabels} activeId={active?.id} fmtPct={fmtPct}
         onSelect={ser => onSelect(ser.last)} />
@@ -900,12 +928,17 @@ function RotacionAnualPanel({ sector, monthIdx, matchLabel, onSelect, onSelectAl
               </tr>
             ))}
             <tr className="is-total">
-              <td>Total {sector.name}</td>{total.values.map((p, i) => <td key={i}>{fmtPct(p.v).replace('%', '')}</td>)}<td><strong>{fmtPct(prom).replace('%', '')}</strong></td>
+              <td>Total {sector.name}</td>{total.values.map((p, i) => <td key={i}>{p ? fmtPct(p.v).replace('%', '') : '—'}</td>)}<td><strong>{fmtPct(prom).replace('%', '')}</strong></td>
+            </tr>
+            <tr className="is-aper">
+              <td>Altas por aperturas</td>{aperMes.map((n, i) => <td key={i}>{n == null ? '—' : fmtInt(n)}</td>)}<td>Σ {fmtInt(aperMes.reduce((a, n) => a + (n || 0), 0))}</td>
             </tr>
           </tbody>
         </table>
       </div>
-      <div className="viz-legend-note">Rotación mensual en % · línea punteada: total de la marca, suma de todas las regionales · rojo: subió vs. mes anterior · verde: bajó · tocá una gerencia para resaltarla</div>
+      <div className="viz-legend-note">Rotación mensual en % · línea punteada: total de la marca, suma de todas las regionales · rojo: subió vs. mes anterior · verde: bajó · tocá una gerencia para resaltarla
+        {sinAper && <><br />Sin aperturas: a las altas del mes se les restan las de locales nuevos ("Aper"), que no reemplazan bajas; la dotación no cambia.{faltaDetalle ? ' "—": mes sin detalle de aperturas por regional.' : ''}</>}
+      </div>
     </div>
   );
 }
