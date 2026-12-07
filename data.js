@@ -14,6 +14,9 @@
 //   · Regional de Ivo Pisaniello (hasta Jul 2026) → Sebastián Calderón (desde Ago 2026).
 //   · Oct 2026 (Sabores / Extremas): altas, no presentes, zonales y locales desde altas_2026_1.xlsx
 //     (listado nominal de octubre); rotación y bajas desde "Rotación por Regional — Octubre 2026".
+//   · Nov 2026 (Sabores / Extremas): rotación, bajas, altas y dotación ideal desde las tablas
+//     "Rotación por Regional — Noviembre 2026". Sin listado nominal de noviembre: las altas del mes
+//     salen de esas tablas y no hay no presentes / zonales / locales de noviembre.
 
 // ─── GERENCIAS (con foto) — usadas en el selector de gerencia dentro de cada unidad ───
 // matchLabel debe coincidir exactamente con el "x" / "label" usado en los charts
@@ -543,11 +546,12 @@ window.MONTHS = [
   { key: 'ago26', short: 'AGO', year: 2026 },
   { key: 'sep26', short: 'SEP', year: 2026 },
   { key: 'oct26', short: 'OCT', year: 2026 },
+  { key: 'nov26', short: 'NOV', year: 2026 },
 ];
 
 // ─── BAJAS — empresa total (ambas marcas), por mes ───
 // Fuente: planilla de bajas.xlsx (fila "Bajas"), May 2025 – Sep 2026. Oct 2026: suma de las bajas
-// de las tablas "Rotación por Regional" de Sabores y Extremas.
+// de las tablas "Rotación por Regional" de Sabores y Extremas (Oct y Nov 2026).
 window.BAJAS_MENSUAL = {
   may25: 172,
   jun25: 168,
@@ -567,6 +571,7 @@ window.BAJAS_MENSUAL = {
   ago26: 276,
   sep26: 290,
   oct26: 349,
+  nov26: 463,
 };
 
 // ─── INGRESOS POR APERTURAS — por marca y por mes ───
@@ -582,6 +587,8 @@ window.APERTURAS = {
 // Oct 2026 Sabores: la tabla traía invertidas las altas de Calderón (79) y Biurra (17); se usan las
 // del listado de altas (Calderón 17, Biurra 79) y la dotación final se recalcula como
 // inicial + altas − bajas (Calderón 450 → 388, Biurra 465 → 527; el total de la marca no cambia).
+// Nov 2026: tal cual la tabla (la dotación inicial de Calderón 450 y Biurra 465 es la final de la
+// tabla original de octubre). dotIdeal = dotación ideal de la regional.
 window.ROTACION = {
   sabores: {
     jul26: [
@@ -612,6 +619,13 @@ window.ROTACION = {
       { x:'Lucía Vélez',         dotIni:265, dotFin:238, altas: 0, bajas:27 },
       { x:'Marcelo Biurra',      dotIni:483, dotFin:527, altas:79, bajas:35 },
     ],
+    nov26: [
+      { x:'Agustín Sbampato',    dotIdeal:395, dotIni:411, dotFin:381, altas:12, bajas:42 },
+      { x:'Gustavo Cabrera',     dotIdeal:343, dotIni:410, dotFin:360, altas:43, bajas:93 },
+      { x:'Sebastián Calderón',  dotIdeal:290, dotIni:450, dotFin:436, altas:72, bajas:86 },
+      { x:'Lucía Vélez',         dotIdeal:304, dotIni:238, dotFin:232, altas:26, bajas:32 },
+      { x:'Marcelo Biurra',      dotIdeal:432, dotIni:465, dotFin:438, altas:26, bajas:53 },
+    ],
   },
   extremas: {
     jul26: [
@@ -633,6 +647,11 @@ window.ROTACION = {
       { x:'Facundo Aramburo',    dotIni:507, dotFin:497, altas:34, bajas:44 },
       { x:'Federico Gómez',      dotIni:547, dotFin:550, altas:51, bajas:48 },
       { x:'Gustavo Gómez',       dotIni:369, dotFin:375, altas:58, bajas:52 },
+    ],
+    nov26: [
+      { x:'Facundo Aramburo',    dotIdeal:461, dotIni:497, dotFin:487, altas:40, bajas:50 },
+      { x:'Federico Gómez',      dotIdeal:543, dotIni:550, dotFin:527, altas:33, bajas:56 },
+      { x:'Gustavo Gómez',       dotIdeal:472, dotIni:375, dotFin:388, altas:64, bajas:51 },
     ],
   },
 };
@@ -692,8 +711,8 @@ window.ACCENTS = acc;
 // Inspecciones, Horas Extras, Accidentabilidad) permanecen en SECTOR_DATA por si
 // se necesitan reactivar, pero no se listan en window.SECTORS.
 window.SECTORS = [
-  { id:'sabores',         group:'UNIDADES', name:'Sabores Express',  sub:'Cadena de locales gastronómicos',                 accent:'blue',   iconKey:'utensils',  logo:'assets/sabores.png',             headerSub:'Cadena de locales gastronómicos · Altas May 2025–Oct 2026',    tags:['2.314 altas en 2026','77 no presentes en 2026'] },
-  { id:'extremas',        group:'UNIDADES', name:'Extremas',         sub:'Operación logística y distribución',             accent:'cyan',   iconKey:'truck',     logo:'assets/extremas.png',            headerSub:'Operación logística y distribución · Altas May 2025–Oct 2026', tags:['1.947 altas en 2026','111 no presentes en 2026'] },
+  { id:'sabores',         group:'UNIDADES', name:'Sabores Express',  sub:'Cadena de locales gastronómicos',                 accent:'blue',   iconKey:'utensils',  logo:'assets/sabores.png',             headerSub:'Cadena de locales gastronómicos · Altas May 2025–Nov 2026',    tags:['2.493 altas en 2026','77 no presentes en 2026'] },
+  { id:'extremas',        group:'UNIDADES', name:'Extremas',         sub:'Operación logística y distribución',             accent:'cyan',   iconKey:'truck',     logo:'assets/extremas.png',            headerSub:'Operación logística y distribución · Altas May 2025–Nov 2026', tags:['2.084 altas en 2026','111 no presentes en 2026'] },
   // Fábricas: grupo propio (no entra en el resumen "ambas marcas" ni en los informes de las
   // marcas); se abre con su propia vista (fabricas.jsx) a partir de window.FABRICAS.
   { id:'fabricas',        group:'FÁBRICAS', name:'Fábricas',         sub:'Recursos Humanos Soft · plantas productivas',    accent:'navy',   iconKey:'factory',   logo:'assets/fabricas/fabricas.png',   headerSub:'Recursos Humanos Soft · Ingresos Ene–Oct 2026', tags:(() => {
@@ -1000,509 +1019,535 @@ window.SECTOR_DATA = {
   sabores: {
     may25: {
       kpis: [
-        { label:'Altas acumuladas', value:"4.280" },
+        { label:'Altas acumuladas', value:"4.459" },
         { label:'Altas — mes activo', value:"285" },
         { label:'No presentes — mes activo', value:"17 (6.0%)" },
       ],
       charts: [
-        { type:'line', title:'Altas por mes', sub:'May 2025 – Oct 2026 · total del período', data: [{ x:"May 25", y:285 }, { x:"Jun 25", y:188 }, { x:"Jul 25", y:255 }, { x:"Ago 25", y:220 }, { x:"Sep 25", y:267 }, { x:"Oct 25", y:206 }, { x:"Nov 25", y:142 }, { x:"Dic 25", y:326 }, { x:"Ene 26", y:281 }, { x:"Feb 26", y:234 }, { x:"Mar 26", y:352 }, { x:"Abr 26", y:304 }, { x:"May 26", y:296 }, { x:"Jun 26", y:240 }, { x:"Jul 26", y:182 }, { x:"Ago 26", y:229 }, { x:"Sep 26", y:144 }, { x:"Oct 26", y:129 }], wide:true, full:true },
+        { type:'line', title:'Altas por mes', sub:'May 2025 – Nov 2026 · total del período', data: [{ x:"May 25", y:285 }, { x:"Jun 25", y:188 }, { x:"Jul 25", y:255 }, { x:"Ago 25", y:220 }, { x:"Sep 25", y:267 }, { x:"Oct 25", y:206 }, { x:"Nov 25", y:142 }, { x:"Dic 25", y:326 }, { x:"Ene 26", y:281 }, { x:"Feb 26", y:234 }, { x:"Mar 26", y:352 }, { x:"Abr 26", y:304 }, { x:"May 26", y:296 }, { x:"Jun 26", y:240 }, { x:"Jul 26", y:182 }, { x:"Ago 26", y:229 }, { x:"Sep 26", y:144 }, { x:"Oct 26", y:129 }, { x:"Nov 26", y:179 }], wide:true, full:true },
         { type:'bar',  title:'Altas por gerencia — mes activo', sub:'Cantidad de altas · Mayo 2025', data: [{ x:"Marcelo Biurra", y:82 }, { x:"Gustavo Cabrera", y:64 }, { x:"Agustín Sbampato", y:0 }, { x:"Ivo Pisaniello", y:0 }, { x:"Lucía Vélez", y:0 }, { x:"Otros", y:139 }], matchKind:'gerencia-mes' },
-        { type:'donut', title:'Distribución de altas por gerencia', sub:'Acumulado del período completo · "Otros" = regionales que ya no est\u00e1n activos', center:"4.280", data: [{ label:"Marcelo Biurra", value:1034 }, { label:"Gustavo Cabrera", value:844 }, { label:"Agustín Sbampato", value:596 }, { label:"Ivo Pisaniello", value:220 }, { label:"Sebastián Calderón", value:104 }, { label:"Lucía Vélez", value:231 }, { label:"Otros", value:1251 }], matchKind:'gerencia-total' },
+        { type:'donut', title:'Distribución de altas por gerencia', sub:'Acumulado del período completo · "Otros" = regionales que ya no est\u00e1n activos', center:"4.459", data: [{ label:"Marcelo Biurra", value:1060 }, { label:"Gustavo Cabrera", value:887 }, { label:"Agustín Sbampato", value:608 }, { label:"Ivo Pisaniello", value:220 }, { label:"Sebastián Calderón", value:176 }, { label:"Lucía Vélez", value:257 }, { label:"Otros", value:1251 }], matchKind:'gerencia-total' },
         { type:'hbar', title:'Top 5 zonales con más altas', sub:'', data: [], matchKind:'top5-zonales' },
         { type:'bar', title:'No presentes por gerencia — mes activo', sub:'Cantidad de no presentes · Mayo 2025', data: [{ x:"Marcelo Biurra", y:1 }, { x:"Gustavo Cabrera", y:6 }, { x:"Agustín Sbampato", y:0 }, { x:"Ivo Pisaniello", y:0 }, { x:"Lucía Vélez", y:0 }, { x:"Otros", y:10 }], matchKind:'no-presentes-gerencia' },
       ],
     },
     jun25: {
       kpis: [
-        { label:'Altas acumuladas', value:"4.280" },
+        { label:'Altas acumuladas', value:"4.459" },
         { label:'Altas — mes activo', value:"188" },
         { label:'No presentes — mes activo', value:"11 (5.9%)" },
       ],
       charts: [
-        { type:'line', title:'Altas por mes', sub:'May 2025 – Oct 2026 · total del período', data: [{ x:"May 25", y:285 }, { x:"Jun 25", y:188 }, { x:"Jul 25", y:255 }, { x:"Ago 25", y:220 }, { x:"Sep 25", y:267 }, { x:"Oct 25", y:206 }, { x:"Nov 25", y:142 }, { x:"Dic 25", y:326 }, { x:"Ene 26", y:281 }, { x:"Feb 26", y:234 }, { x:"Mar 26", y:352 }, { x:"Abr 26", y:304 }, { x:"May 26", y:296 }, { x:"Jun 26", y:240 }, { x:"Jul 26", y:182 }, { x:"Ago 26", y:229 }, { x:"Sep 26", y:144 }, { x:"Oct 26", y:129 }], wide:true, full:true },
+        { type:'line', title:'Altas por mes', sub:'May 2025 – Nov 2026 · total del período', data: [{ x:"May 25", y:285 }, { x:"Jun 25", y:188 }, { x:"Jul 25", y:255 }, { x:"Ago 25", y:220 }, { x:"Sep 25", y:267 }, { x:"Oct 25", y:206 }, { x:"Nov 25", y:142 }, { x:"Dic 25", y:326 }, { x:"Ene 26", y:281 }, { x:"Feb 26", y:234 }, { x:"Mar 26", y:352 }, { x:"Abr 26", y:304 }, { x:"May 26", y:296 }, { x:"Jun 26", y:240 }, { x:"Jul 26", y:182 }, { x:"Ago 26", y:229 }, { x:"Sep 26", y:144 }, { x:"Oct 26", y:129 }, { x:"Nov 26", y:179 }], wide:true, full:true },
         { type:'bar',  title:'Altas por gerencia — mes activo', sub:'Cantidad de altas · Junio 2025', data: [{ x:"Marcelo Biurra", y:29 }, { x:"Gustavo Cabrera", y:33 }, { x:"Agustín Sbampato", y:0 }, { x:"Ivo Pisaniello", y:0 }, { x:"Lucía Vélez", y:0 }, { x:"Otros", y:126 }], matchKind:'gerencia-mes' },
-        { type:'donut', title:'Distribución de altas por gerencia', sub:'Acumulado del período completo · "Otros" = regionales que ya no est\u00e1n activos', center:"4.280", data: [{ label:"Marcelo Biurra", value:1034 }, { label:"Gustavo Cabrera", value:844 }, { label:"Agustín Sbampato", value:596 }, { label:"Ivo Pisaniello", value:220 }, { label:"Sebastián Calderón", value:104 }, { label:"Lucía Vélez", value:231 }, { label:"Otros", value:1251 }], matchKind:'gerencia-total' },
+        { type:'donut', title:'Distribución de altas por gerencia', sub:'Acumulado del período completo · "Otros" = regionales que ya no est\u00e1n activos', center:"4.459", data: [{ label:"Marcelo Biurra", value:1060 }, { label:"Gustavo Cabrera", value:887 }, { label:"Agustín Sbampato", value:608 }, { label:"Ivo Pisaniello", value:220 }, { label:"Sebastián Calderón", value:176 }, { label:"Lucía Vélez", value:257 }, { label:"Otros", value:1251 }], matchKind:'gerencia-total' },
         { type:'hbar', title:'Top 5 zonales con más altas', sub:'', data: [], matchKind:'top5-zonales' },
         { type:'bar', title:'No presentes por gerencia — mes activo', sub:'Cantidad de no presentes · Junio 2025', data: [{ x:"Marcelo Biurra", y:0 }, { x:"Gustavo Cabrera", y:1 }, { x:"Agustín Sbampato", y:0 }, { x:"Ivo Pisaniello", y:0 }, { x:"Lucía Vélez", y:0 }, { x:"Otros", y:10 }], matchKind:'no-presentes-gerencia' },
       ],
     },
     jul25: {
       kpis: [
-        { label:'Altas acumuladas', value:"4.280" },
+        { label:'Altas acumuladas', value:"4.459" },
         { label:'Altas — mes activo', value:"255" },
         { label:'No presentes — mes activo', value:"15 (5.9%)" },
       ],
       charts: [
-        { type:'line', title:'Altas por mes', sub:'May 2025 – Oct 2026 · total del período', data: [{ x:"May 25", y:285 }, { x:"Jun 25", y:188 }, { x:"Jul 25", y:255 }, { x:"Ago 25", y:220 }, { x:"Sep 25", y:267 }, { x:"Oct 25", y:206 }, { x:"Nov 25", y:142 }, { x:"Dic 25", y:326 }, { x:"Ene 26", y:281 }, { x:"Feb 26", y:234 }, { x:"Mar 26", y:352 }, { x:"Abr 26", y:304 }, { x:"May 26", y:296 }, { x:"Jun 26", y:240 }, { x:"Jul 26", y:182 }, { x:"Ago 26", y:229 }, { x:"Sep 26", y:144 }, { x:"Oct 26", y:129 }], wide:true, full:true },
+        { type:'line', title:'Altas por mes', sub:'May 2025 – Nov 2026 · total del período', data: [{ x:"May 25", y:285 }, { x:"Jun 25", y:188 }, { x:"Jul 25", y:255 }, { x:"Ago 25", y:220 }, { x:"Sep 25", y:267 }, { x:"Oct 25", y:206 }, { x:"Nov 25", y:142 }, { x:"Dic 25", y:326 }, { x:"Ene 26", y:281 }, { x:"Feb 26", y:234 }, { x:"Mar 26", y:352 }, { x:"Abr 26", y:304 }, { x:"May 26", y:296 }, { x:"Jun 26", y:240 }, { x:"Jul 26", y:182 }, { x:"Ago 26", y:229 }, { x:"Sep 26", y:144 }, { x:"Oct 26", y:129 }, { x:"Nov 26", y:179 }], wide:true, full:true },
         { type:'bar',  title:'Altas por gerencia — mes activo', sub:'Cantidad de altas · Julio 2025', data: [{ x:"Marcelo Biurra", y:49 }, { x:"Gustavo Cabrera", y:68 }, { x:"Agustín Sbampato", y:0 }, { x:"Ivo Pisaniello", y:0 }, { x:"Lucía Vélez", y:0 }, { x:"Otros", y:138 }], matchKind:'gerencia-mes' },
-        { type:'donut', title:'Distribución de altas por gerencia', sub:'Acumulado del período completo · "Otros" = regionales que ya no est\u00e1n activos', center:"4.280", data: [{ label:"Marcelo Biurra", value:1034 }, { label:"Gustavo Cabrera", value:844 }, { label:"Agustín Sbampato", value:596 }, { label:"Ivo Pisaniello", value:220 }, { label:"Sebastián Calderón", value:104 }, { label:"Lucía Vélez", value:231 }, { label:"Otros", value:1251 }], matchKind:'gerencia-total' },
+        { type:'donut', title:'Distribución de altas por gerencia', sub:'Acumulado del período completo · "Otros" = regionales que ya no est\u00e1n activos', center:"4.459", data: [{ label:"Marcelo Biurra", value:1060 }, { label:"Gustavo Cabrera", value:887 }, { label:"Agustín Sbampato", value:608 }, { label:"Ivo Pisaniello", value:220 }, { label:"Sebastián Calderón", value:176 }, { label:"Lucía Vélez", value:257 }, { label:"Otros", value:1251 }], matchKind:'gerencia-total' },
         { type:'hbar', title:'Top 5 zonales con más altas', sub:'', data: [], matchKind:'top5-zonales' },
         { type:'bar', title:'No presentes por gerencia — mes activo', sub:'Cantidad de no presentes · Julio 2025', data: [{ x:"Marcelo Biurra", y:5 }, { x:"Gustavo Cabrera", y:3 }, { x:"Agustín Sbampato", y:0 }, { x:"Ivo Pisaniello", y:0 }, { x:"Lucía Vélez", y:0 }, { x:"Otros", y:7 }], matchKind:'no-presentes-gerencia' },
       ],
     },
     ago25: {
       kpis: [
-        { label:'Altas acumuladas', value:"4.280" },
+        { label:'Altas acumuladas', value:"4.459" },
         { label:'Altas — mes activo', value:"220" },
         { label:'No presentes — mes activo', value:"9 (4.1%)" },
       ],
       charts: [
-        { type:'line', title:'Altas por mes', sub:'May 2025 – Oct 2026 · total del período', data: [{ x:"May 25", y:285 }, { x:"Jun 25", y:188 }, { x:"Jul 25", y:255 }, { x:"Ago 25", y:220 }, { x:"Sep 25", y:267 }, { x:"Oct 25", y:206 }, { x:"Nov 25", y:142 }, { x:"Dic 25", y:326 }, { x:"Ene 26", y:281 }, { x:"Feb 26", y:234 }, { x:"Mar 26", y:352 }, { x:"Abr 26", y:304 }, { x:"May 26", y:296 }, { x:"Jun 26", y:240 }, { x:"Jul 26", y:182 }, { x:"Ago 26", y:229 }, { x:"Sep 26", y:144 }, { x:"Oct 26", y:129 }], wide:true, full:true },
+        { type:'line', title:'Altas por mes', sub:'May 2025 – Nov 2026 · total del período', data: [{ x:"May 25", y:285 }, { x:"Jun 25", y:188 }, { x:"Jul 25", y:255 }, { x:"Ago 25", y:220 }, { x:"Sep 25", y:267 }, { x:"Oct 25", y:206 }, { x:"Nov 25", y:142 }, { x:"Dic 25", y:326 }, { x:"Ene 26", y:281 }, { x:"Feb 26", y:234 }, { x:"Mar 26", y:352 }, { x:"Abr 26", y:304 }, { x:"May 26", y:296 }, { x:"Jun 26", y:240 }, { x:"Jul 26", y:182 }, { x:"Ago 26", y:229 }, { x:"Sep 26", y:144 }, { x:"Oct 26", y:129 }, { x:"Nov 26", y:179 }], wide:true, full:true },
         { type:'bar',  title:'Altas por gerencia — mes activo', sub:'Cantidad de altas · Agosto 2025', data: [{ x:"Marcelo Biurra", y:57 }, { x:"Gustavo Cabrera", y:55 }, { x:"Agustín Sbampato", y:0 }, { x:"Ivo Pisaniello", y:0 }, { x:"Lucía Vélez", y:0 }, { x:"Otros", y:108 }], matchKind:'gerencia-mes' },
-        { type:'donut', title:'Distribución de altas por gerencia', sub:'Acumulado del período completo · "Otros" = regionales que ya no est\u00e1n activos', center:"4.280", data: [{ label:"Marcelo Biurra", value:1034 }, { label:"Gustavo Cabrera", value:844 }, { label:"Agustín Sbampato", value:596 }, { label:"Ivo Pisaniello", value:220 }, { label:"Sebastián Calderón", value:104 }, { label:"Lucía Vélez", value:231 }, { label:"Otros", value:1251 }], matchKind:'gerencia-total' },
+        { type:'donut', title:'Distribución de altas por gerencia', sub:'Acumulado del período completo · "Otros" = regionales que ya no est\u00e1n activos', center:"4.459", data: [{ label:"Marcelo Biurra", value:1060 }, { label:"Gustavo Cabrera", value:887 }, { label:"Agustín Sbampato", value:608 }, { label:"Ivo Pisaniello", value:220 }, { label:"Sebastián Calderón", value:176 }, { label:"Lucía Vélez", value:257 }, { label:"Otros", value:1251 }], matchKind:'gerencia-total' },
         { type:'hbar', title:'Top 5 zonales con más altas', sub:'', data: [], matchKind:'top5-zonales' },
         { type:'bar', title:'No presentes por gerencia — mes activo', sub:'Cantidad de no presentes · Agosto 2025', data: [{ x:"Marcelo Biurra", y:2 }, { x:"Gustavo Cabrera", y:2 }, { x:"Agustín Sbampato", y:0 }, { x:"Ivo Pisaniello", y:0 }, { x:"Lucía Vélez", y:0 }, { x:"Otros", y:5 }], matchKind:'no-presentes-gerencia' },
       ],
     },
     sep25: {
       kpis: [
-        { label:'Altas acumuladas', value:"4.280" },
+        { label:'Altas acumuladas', value:"4.459" },
         { label:'Altas — mes activo', value:"267" },
         { label:'No presentes — mes activo', value:"11 (4.1%)" },
       ],
       charts: [
-        { type:'line', title:'Altas por mes', sub:'May 2025 – Oct 2026 · total del período', data: [{ x:"May 25", y:285 }, { x:"Jun 25", y:188 }, { x:"Jul 25", y:255 }, { x:"Ago 25", y:220 }, { x:"Sep 25", y:267 }, { x:"Oct 25", y:206 }, { x:"Nov 25", y:142 }, { x:"Dic 25", y:326 }, { x:"Ene 26", y:281 }, { x:"Feb 26", y:234 }, { x:"Mar 26", y:352 }, { x:"Abr 26", y:304 }, { x:"May 26", y:296 }, { x:"Jun 26", y:240 }, { x:"Jul 26", y:182 }, { x:"Ago 26", y:229 }, { x:"Sep 26", y:144 }, { x:"Oct 26", y:129 }], wide:true, full:true },
+        { type:'line', title:'Altas por mes', sub:'May 2025 – Nov 2026 · total del período', data: [{ x:"May 25", y:285 }, { x:"Jun 25", y:188 }, { x:"Jul 25", y:255 }, { x:"Ago 25", y:220 }, { x:"Sep 25", y:267 }, { x:"Oct 25", y:206 }, { x:"Nov 25", y:142 }, { x:"Dic 25", y:326 }, { x:"Ene 26", y:281 }, { x:"Feb 26", y:234 }, { x:"Mar 26", y:352 }, { x:"Abr 26", y:304 }, { x:"May 26", y:296 }, { x:"Jun 26", y:240 }, { x:"Jul 26", y:182 }, { x:"Ago 26", y:229 }, { x:"Sep 26", y:144 }, { x:"Oct 26", y:129 }, { x:"Nov 26", y:179 }], wide:true, full:true },
         { type:'bar',  title:'Altas por gerencia — mes activo', sub:'Cantidad de altas · Septiembre 2025', data: [{ x:"Marcelo Biurra", y:67 }, { x:"Gustavo Cabrera", y:49 }, { x:"Agustín Sbampato", y:4 }, { x:"Ivo Pisaniello", y:0 }, { x:"Lucía Vélez", y:0 }, { x:"Otros", y:147 }], matchKind:'gerencia-mes' },
-        { type:'donut', title:'Distribución de altas por gerencia', sub:'Acumulado del período completo · "Otros" = regionales que ya no est\u00e1n activos', center:"4.280", data: [{ label:"Marcelo Biurra", value:1034 }, { label:"Gustavo Cabrera", value:844 }, { label:"Agustín Sbampato", value:596 }, { label:"Ivo Pisaniello", value:220 }, { label:"Sebastián Calderón", value:104 }, { label:"Lucía Vélez", value:231 }, { label:"Otros", value:1251 }], matchKind:'gerencia-total' },
+        { type:'donut', title:'Distribución de altas por gerencia', sub:'Acumulado del período completo · "Otros" = regionales que ya no est\u00e1n activos', center:"4.459", data: [{ label:"Marcelo Biurra", value:1060 }, { label:"Gustavo Cabrera", value:887 }, { label:"Agustín Sbampato", value:608 }, { label:"Ivo Pisaniello", value:220 }, { label:"Sebastián Calderón", value:176 }, { label:"Lucía Vélez", value:257 }, { label:"Otros", value:1251 }], matchKind:'gerencia-total' },
         { type:'hbar', title:'Top 5 zonales con más altas', sub:'', data: [], matchKind:'top5-zonales' },
         { type:'bar', title:'No presentes por gerencia — mes activo', sub:'Cantidad de no presentes · Septiembre 2025', data: [{ x:"Marcelo Biurra", y:3 }, { x:"Gustavo Cabrera", y:0 }, { x:"Agustín Sbampato", y:0 }, { x:"Ivo Pisaniello", y:0 }, { x:"Lucía Vélez", y:0 }, { x:"Otros", y:8 }], matchKind:'no-presentes-gerencia' },
       ],
     },
     oct25: {
       kpis: [
-        { label:'Altas acumuladas', value:"4.280" },
+        { label:'Altas acumuladas', value:"4.459" },
         { label:'Altas — mes activo', value:"206" },
         { label:'No presentes — mes activo', value:"17 (8.3%)" },
       ],
       charts: [
-        { type:'line', title:'Altas por mes', sub:'May 2025 – Oct 2026 · total del período', data: [{ x:"May 25", y:285 }, { x:"Jun 25", y:188 }, { x:"Jul 25", y:255 }, { x:"Ago 25", y:220 }, { x:"Sep 25", y:267 }, { x:"Oct 25", y:206 }, { x:"Nov 25", y:142 }, { x:"Dic 25", y:326 }, { x:"Ene 26", y:281 }, { x:"Feb 26", y:234 }, { x:"Mar 26", y:352 }, { x:"Abr 26", y:304 }, { x:"May 26", y:296 }, { x:"Jun 26", y:240 }, { x:"Jul 26", y:182 }, { x:"Ago 26", y:229 }, { x:"Sep 26", y:144 }, { x:"Oct 26", y:129 }], wide:true, full:true },
+        { type:'line', title:'Altas por mes', sub:'May 2025 – Nov 2026 · total del período', data: [{ x:"May 25", y:285 }, { x:"Jun 25", y:188 }, { x:"Jul 25", y:255 }, { x:"Ago 25", y:220 }, { x:"Sep 25", y:267 }, { x:"Oct 25", y:206 }, { x:"Nov 25", y:142 }, { x:"Dic 25", y:326 }, { x:"Ene 26", y:281 }, { x:"Feb 26", y:234 }, { x:"Mar 26", y:352 }, { x:"Abr 26", y:304 }, { x:"May 26", y:296 }, { x:"Jun 26", y:240 }, { x:"Jul 26", y:182 }, { x:"Ago 26", y:229 }, { x:"Sep 26", y:144 }, { x:"Oct 26", y:129 }, { x:"Nov 26", y:179 }], wide:true, full:true },
         { type:'bar',  title:'Altas por gerencia — mes activo', sub:'Cantidad de altas · Octubre 2025', data: [{ x:"Marcelo Biurra", y:43 }, { x:"Gustavo Cabrera", y:69 }, { x:"Agustín Sbampato", y:22 }, { x:"Ivo Pisaniello", y:0 }, { x:"Lucía Vélez", y:0 }, { x:"Otros", y:72 }], matchKind:'gerencia-mes' },
-        { type:'donut', title:'Distribución de altas por gerencia', sub:'Acumulado del período completo · "Otros" = regionales que ya no est\u00e1n activos', center:"4.280", data: [{ label:"Marcelo Biurra", value:1034 }, { label:"Gustavo Cabrera", value:844 }, { label:"Agustín Sbampato", value:596 }, { label:"Ivo Pisaniello", value:220 }, { label:"Sebastián Calderón", value:104 }, { label:"Lucía Vélez", value:231 }, { label:"Otros", value:1251 }], matchKind:'gerencia-total' },
+        { type:'donut', title:'Distribución de altas por gerencia', sub:'Acumulado del período completo · "Otros" = regionales que ya no est\u00e1n activos', center:"4.459", data: [{ label:"Marcelo Biurra", value:1060 }, { label:"Gustavo Cabrera", value:887 }, { label:"Agustín Sbampato", value:608 }, { label:"Ivo Pisaniello", value:220 }, { label:"Sebastián Calderón", value:176 }, { label:"Lucía Vélez", value:257 }, { label:"Otros", value:1251 }], matchKind:'gerencia-total' },
         { type:'hbar', title:'Top 5 zonales con más altas', sub:'', data: [], matchKind:'top5-zonales' },
         { type:'bar', title:'No presentes por gerencia — mes activo', sub:'Cantidad de no presentes · Octubre 2025', data: [{ x:"Marcelo Biurra", y:5 }, { x:"Gustavo Cabrera", y:5 }, { x:"Agustín Sbampato", y:2 }, { x:"Ivo Pisaniello", y:0 }, { x:"Lucía Vélez", y:0 }, { x:"Otros", y:5 }], matchKind:'no-presentes-gerencia' },
       ],
     },
     nov25: {
       kpis: [
-        { label:'Altas acumuladas', value:"4.280" },
+        { label:'Altas acumuladas', value:"4.459" },
         { label:'Altas — mes activo', value:"142" },
         { label:'No presentes — mes activo', value:"9 (6.3%)" },
       ],
       charts: [
-        { type:'line', title:'Altas por mes', sub:'May 2025 – Oct 2026 · total del período', data: [{ x:"May 25", y:285 }, { x:"Jun 25", y:188 }, { x:"Jul 25", y:255 }, { x:"Ago 25", y:220 }, { x:"Sep 25", y:267 }, { x:"Oct 25", y:206 }, { x:"Nov 25", y:142 }, { x:"Dic 25", y:326 }, { x:"Ene 26", y:281 }, { x:"Feb 26", y:234 }, { x:"Mar 26", y:352 }, { x:"Abr 26", y:304 }, { x:"May 26", y:296 }, { x:"Jun 26", y:240 }, { x:"Jul 26", y:182 }, { x:"Ago 26", y:229 }, { x:"Sep 26", y:144 }, { x:"Oct 26", y:129 }], wide:true, full:true },
+        { type:'line', title:'Altas por mes', sub:'May 2025 – Nov 2026 · total del período', data: [{ x:"May 25", y:285 }, { x:"Jun 25", y:188 }, { x:"Jul 25", y:255 }, { x:"Ago 25", y:220 }, { x:"Sep 25", y:267 }, { x:"Oct 25", y:206 }, { x:"Nov 25", y:142 }, { x:"Dic 25", y:326 }, { x:"Ene 26", y:281 }, { x:"Feb 26", y:234 }, { x:"Mar 26", y:352 }, { x:"Abr 26", y:304 }, { x:"May 26", y:296 }, { x:"Jun 26", y:240 }, { x:"Jul 26", y:182 }, { x:"Ago 26", y:229 }, { x:"Sep 26", y:144 }, { x:"Oct 26", y:129 }, { x:"Nov 26", y:179 }], wide:true, full:true },
         { type:'bar',  title:'Altas por gerencia — mes activo', sub:'Cantidad de altas · Noviembre 2025', data: [{ x:"Marcelo Biurra", y:24 }, { x:"Gustavo Cabrera", y:24 }, { x:"Agustín Sbampato", y:30 }, { x:"Ivo Pisaniello", y:0 }, { x:"Lucía Vélez", y:0 }, { x:"Otros", y:64 }], matchKind:'gerencia-mes' },
-        { type:'donut', title:'Distribución de altas por gerencia', sub:'Acumulado del período completo · "Otros" = regionales que ya no est\u00e1n activos', center:"4.280", data: [{ label:"Marcelo Biurra", value:1034 }, { label:"Gustavo Cabrera", value:844 }, { label:"Agustín Sbampato", value:596 }, { label:"Ivo Pisaniello", value:220 }, { label:"Sebastián Calderón", value:104 }, { label:"Lucía Vélez", value:231 }, { label:"Otros", value:1251 }], matchKind:'gerencia-total' },
+        { type:'donut', title:'Distribución de altas por gerencia', sub:'Acumulado del período completo · "Otros" = regionales que ya no est\u00e1n activos', center:"4.459", data: [{ label:"Marcelo Biurra", value:1060 }, { label:"Gustavo Cabrera", value:887 }, { label:"Agustín Sbampato", value:608 }, { label:"Ivo Pisaniello", value:220 }, { label:"Sebastián Calderón", value:176 }, { label:"Lucía Vélez", value:257 }, { label:"Otros", value:1251 }], matchKind:'gerencia-total' },
         { type:'hbar', title:'Top 5 zonales con más altas', sub:'', data: [], matchKind:'top5-zonales' },
         { type:'bar', title:'No presentes por gerencia — mes activo', sub:'Cantidad de no presentes · Noviembre 2025', data: [{ x:"Marcelo Biurra", y:3 }, { x:"Gustavo Cabrera", y:1 }, { x:"Agustín Sbampato", y:1 }, { x:"Ivo Pisaniello", y:0 }, { x:"Lucía Vélez", y:0 }, { x:"Otros", y:4 }], matchKind:'no-presentes-gerencia' },
       ],
     },
     dic25: {
       kpis: [
-        { label:'Altas acumuladas', value:"4.280" },
+        { label:'Altas acumuladas', value:"4.459" },
         { label:'Altas — mes activo', value:"326" },
         { label:'No presentes — mes activo', value:"31 (9.5%)" },
       ],
       charts: [
-        { type:'line', title:'Altas por mes', sub:'May 2025 – Oct 2026 · total del período', data: [{ x:"May 25", y:285 }, { x:"Jun 25", y:188 }, { x:"Jul 25", y:255 }, { x:"Ago 25", y:220 }, { x:"Sep 25", y:267 }, { x:"Oct 25", y:206 }, { x:"Nov 25", y:142 }, { x:"Dic 25", y:326 }, { x:"Ene 26", y:281 }, { x:"Feb 26", y:234 }, { x:"Mar 26", y:352 }, { x:"Abr 26", y:304 }, { x:"May 26", y:296 }, { x:"Jun 26", y:240 }, { x:"Jul 26", y:182 }, { x:"Ago 26", y:229 }, { x:"Sep 26", y:144 }, { x:"Oct 26", y:129 }], wide:true, full:true },
+        { type:'line', title:'Altas por mes', sub:'May 2025 – Nov 2026 · total del período', data: [{ x:"May 25", y:285 }, { x:"Jun 25", y:188 }, { x:"Jul 25", y:255 }, { x:"Ago 25", y:220 }, { x:"Sep 25", y:267 }, { x:"Oct 25", y:206 }, { x:"Nov 25", y:142 }, { x:"Dic 25", y:326 }, { x:"Ene 26", y:281 }, { x:"Feb 26", y:234 }, { x:"Mar 26", y:352 }, { x:"Abr 26", y:304 }, { x:"May 26", y:296 }, { x:"Jun 26", y:240 }, { x:"Jul 26", y:182 }, { x:"Ago 26", y:229 }, { x:"Sep 26", y:144 }, { x:"Oct 26", y:129 }, { x:"Nov 26", y:179 }], wide:true, full:true },
         { type:'bar',  title:'Altas por gerencia — mes activo', sub:'Cantidad de altas · Diciembre 2025', data: [{ x:"Marcelo Biurra", y:46 }, { x:"Gustavo Cabrera", y:56 }, { x:"Agustín Sbampato", y:78 }, { x:"Ivo Pisaniello", y:0 }, { x:"Lucía Vélez", y:0 }, { x:"Otros", y:146 }], matchKind:'gerencia-mes' },
-        { type:'donut', title:'Distribución de altas por gerencia', sub:'Acumulado del período completo · "Otros" = regionales que ya no est\u00e1n activos', center:"4.280", data: [{ label:"Marcelo Biurra", value:1034 }, { label:"Gustavo Cabrera", value:844 }, { label:"Agustín Sbampato", value:596 }, { label:"Ivo Pisaniello", value:220 }, { label:"Sebastián Calderón", value:104 }, { label:"Lucía Vélez", value:231 }, { label:"Otros", value:1251 }], matchKind:'gerencia-total' },
+        { type:'donut', title:'Distribución de altas por gerencia', sub:'Acumulado del período completo · "Otros" = regionales que ya no est\u00e1n activos', center:"4.459", data: [{ label:"Marcelo Biurra", value:1060 }, { label:"Gustavo Cabrera", value:887 }, { label:"Agustín Sbampato", value:608 }, { label:"Ivo Pisaniello", value:220 }, { label:"Sebastián Calderón", value:176 }, { label:"Lucía Vélez", value:257 }, { label:"Otros", value:1251 }], matchKind:'gerencia-total' },
         { type:'hbar', title:'Top 5 zonales con más altas', sub:'', data: [], matchKind:'top5-zonales' },
         { type:'bar', title:'No presentes por gerencia — mes activo', sub:'Cantidad de no presentes · Diciembre 2025', data: [{ x:"Marcelo Biurra", y:6 }, { x:"Gustavo Cabrera", y:9 }, { x:"Agustín Sbampato", y:7 }, { x:"Ivo Pisaniello", y:0 }, { x:"Lucía Vélez", y:0 }, { x:"Otros", y:9 }], matchKind:'no-presentes-gerencia' },
       ],
     },
     ene26: {
       kpis: [
-        { label:'Altas acumuladas', value:"4.280" },
+        { label:'Altas acumuladas', value:"4.459" },
         { label:'Altas — mes activo', value:"281" },
         { label:'No presentes — mes activo', value:"15 (5.3%)" },
       ],
       charts: [
-        { type:'line', title:'Altas por mes', sub:'May 2025 – Oct 2026 · total del período', data: [{ x:"May 25", y:285 }, { x:"Jun 25", y:188 }, { x:"Jul 25", y:255 }, { x:"Ago 25", y:220 }, { x:"Sep 25", y:267 }, { x:"Oct 25", y:206 }, { x:"Nov 25", y:142 }, { x:"Dic 25", y:326 }, { x:"Ene 26", y:281 }, { x:"Feb 26", y:234 }, { x:"Mar 26", y:352 }, { x:"Abr 26", y:304 }, { x:"May 26", y:296 }, { x:"Jun 26", y:240 }, { x:"Jul 26", y:182 }, { x:"Ago 26", y:229 }, { x:"Sep 26", y:144 }, { x:"Oct 26", y:129 }], wide:true, full:true },
+        { type:'line', title:'Altas por mes', sub:'May 2025 – Nov 2026 · total del período', data: [{ x:"May 25", y:285 }, { x:"Jun 25", y:188 }, { x:"Jul 25", y:255 }, { x:"Ago 25", y:220 }, { x:"Sep 25", y:267 }, { x:"Oct 25", y:206 }, { x:"Nov 25", y:142 }, { x:"Dic 25", y:326 }, { x:"Ene 26", y:281 }, { x:"Feb 26", y:234 }, { x:"Mar 26", y:352 }, { x:"Abr 26", y:304 }, { x:"May 26", y:296 }, { x:"Jun 26", y:240 }, { x:"Jul 26", y:182 }, { x:"Ago 26", y:229 }, { x:"Sep 26", y:144 }, { x:"Oct 26", y:129 }, { x:"Nov 26", y:179 }], wide:true, full:true },
         { type:'bar',  title:'Altas por gerencia — mes activo', sub:'Cantidad de altas · Enero 2026', data: [{ x:"Marcelo Biurra", y:104 }, { x:"Gustavo Cabrera", y:68 }, { x:"Agustín Sbampato", y:45 }, { x:"Ivo Pisaniello", y:0 }, { x:"Lucía Vélez", y:20 }, { x:"Otros", y:44 }], matchKind:'gerencia-mes' },
-        { type:'donut', title:'Distribución de altas por gerencia', sub:'Acumulado del período completo · "Otros" = regionales que ya no est\u00e1n activos', center:"4.280", data: [{ label:"Marcelo Biurra", value:1034 }, { label:"Gustavo Cabrera", value:844 }, { label:"Agustín Sbampato", value:596 }, { label:"Ivo Pisaniello", value:220 }, { label:"Sebastián Calderón", value:104 }, { label:"Lucía Vélez", value:231 }, { label:"Otros", value:1251 }], matchKind:'gerencia-total' },
+        { type:'donut', title:'Distribución de altas por gerencia', sub:'Acumulado del período completo · "Otros" = regionales que ya no est\u00e1n activos', center:"4.459", data: [{ label:"Marcelo Biurra", value:1060 }, { label:"Gustavo Cabrera", value:887 }, { label:"Agustín Sbampato", value:608 }, { label:"Ivo Pisaniello", value:220 }, { label:"Sebastián Calderón", value:176 }, { label:"Lucía Vélez", value:257 }, { label:"Otros", value:1251 }], matchKind:'gerencia-total' },
         { type:'hbar', title:'Top 5 zonales con más altas', sub:'', data: [], matchKind:'top5-zonales' },
         { type:'bar', title:'No presentes por gerencia — mes activo', sub:'Cantidad de no presentes · Enero 2026', data: [{ x:"Marcelo Biurra", y:8 }, { x:"Gustavo Cabrera", y:4 }, { x:"Agustín Sbampato", y:1 }, { x:"Ivo Pisaniello", y:0 }, { x:"Lucía Vélez", y:0 }, { x:"Otros", y:2 }], matchKind:'no-presentes-gerencia' },
       ],
     },
     feb26: {
       kpis: [
-        { label:'Altas acumuladas', value:"4.280" },
+        { label:'Altas acumuladas', value:"4.459" },
         { label:'Altas — mes activo', value:"234" },
         { label:'No presentes — mes activo', value:"7 (3.0%)" },
       ],
       charts: [
-        { type:'line', title:'Altas por mes', sub:'May 2025 – Oct 2026 · total del período', data: [{ x:"May 25", y:285 }, { x:"Jun 25", y:188 }, { x:"Jul 25", y:255 }, { x:"Ago 25", y:220 }, { x:"Sep 25", y:267 }, { x:"Oct 25", y:206 }, { x:"Nov 25", y:142 }, { x:"Dic 25", y:326 }, { x:"Ene 26", y:281 }, { x:"Feb 26", y:234 }, { x:"Mar 26", y:352 }, { x:"Abr 26", y:304 }, { x:"May 26", y:296 }, { x:"Jun 26", y:240 }, { x:"Jul 26", y:182 }, { x:"Ago 26", y:229 }, { x:"Sep 26", y:144 }, { x:"Oct 26", y:129 }], wide:true, full:true },
+        { type:'line', title:'Altas por mes', sub:'May 2025 – Nov 2026 · total del período', data: [{ x:"May 25", y:285 }, { x:"Jun 25", y:188 }, { x:"Jul 25", y:255 }, { x:"Ago 25", y:220 }, { x:"Sep 25", y:267 }, { x:"Oct 25", y:206 }, { x:"Nov 25", y:142 }, { x:"Dic 25", y:326 }, { x:"Ene 26", y:281 }, { x:"Feb 26", y:234 }, { x:"Mar 26", y:352 }, { x:"Abr 26", y:304 }, { x:"May 26", y:296 }, { x:"Jun 26", y:240 }, { x:"Jul 26", y:182 }, { x:"Ago 26", y:229 }, { x:"Sep 26", y:144 }, { x:"Oct 26", y:129 }, { x:"Nov 26", y:179 }], wide:true, full:true },
         { type:'bar',  title:'Altas por gerencia — mes activo', sub:'Cantidad de altas · Febrero 2026', data: [{ x:"Marcelo Biurra", y:66 }, { x:"Gustavo Cabrera", y:50 }, { x:"Agustín Sbampato", y:42 }, { x:"Ivo Pisaniello", y:0 }, { x:"Lucía Vélez", y:18 }, { x:"Otros", y:58 }], matchKind:'gerencia-mes' },
-        { type:'donut', title:'Distribución de altas por gerencia', sub:'Acumulado del período completo · "Otros" = regionales que ya no est\u00e1n activos', center:"4.280", data: [{ label:"Marcelo Biurra", value:1034 }, { label:"Gustavo Cabrera", value:844 }, { label:"Agustín Sbampato", value:596 }, { label:"Ivo Pisaniello", value:220 }, { label:"Sebastián Calderón", value:104 }, { label:"Lucía Vélez", value:231 }, { label:"Otros", value:1251 }], matchKind:'gerencia-total' },
+        { type:'donut', title:'Distribución de altas por gerencia', sub:'Acumulado del período completo · "Otros" = regionales que ya no est\u00e1n activos', center:"4.459", data: [{ label:"Marcelo Biurra", value:1060 }, { label:"Gustavo Cabrera", value:887 }, { label:"Agustín Sbampato", value:608 }, { label:"Ivo Pisaniello", value:220 }, { label:"Sebastián Calderón", value:176 }, { label:"Lucía Vélez", value:257 }, { label:"Otros", value:1251 }], matchKind:'gerencia-total' },
         { type:'hbar', title:'Top 5 zonales con más altas', sub:'', data: [], matchKind:'top5-zonales' },
         { type:'bar', title:'No presentes por gerencia — mes activo', sub:'Cantidad de no presentes · Febrero 2026', data: [{ x:"Marcelo Biurra", y:6 }, { x:"Gustavo Cabrera", y:0 }, { x:"Agustín Sbampato", y:1 }, { x:"Ivo Pisaniello", y:0 }, { x:"Lucía Vélez", y:0 }, { x:"Otros", y:0 }], matchKind:'no-presentes-gerencia' },
       ],
     },
     mar26: {
       kpis: [
-        { label:'Altas acumuladas', value:"4.280" },
+        { label:'Altas acumuladas', value:"4.459" },
         { label:'Altas — mes activo', value:"352" },
         { label:'No presentes — mes activo', value:"7 (2.0%)" },
       ],
       charts: [
-        { type:'line', title:'Altas por mes', sub:'May 2025 – Oct 2026 · total del período', data: [{ x:"May 25", y:285 }, { x:"Jun 25", y:188 }, { x:"Jul 25", y:255 }, { x:"Ago 25", y:220 }, { x:"Sep 25", y:267 }, { x:"Oct 25", y:206 }, { x:"Nov 25", y:142 }, { x:"Dic 25", y:326 }, { x:"Ene 26", y:281 }, { x:"Feb 26", y:234 }, { x:"Mar 26", y:352 }, { x:"Abr 26", y:304 }, { x:"May 26", y:296 }, { x:"Jun 26", y:240 }, { x:"Jul 26", y:182 }, { x:"Ago 26", y:229 }, { x:"Sep 26", y:144 }, { x:"Oct 26", y:129 }], wide:true, full:true },
+        { type:'line', title:'Altas por mes', sub:'May 2025 – Nov 2026 · total del período', data: [{ x:"May 25", y:285 }, { x:"Jun 25", y:188 }, { x:"Jul 25", y:255 }, { x:"Ago 25", y:220 }, { x:"Sep 25", y:267 }, { x:"Oct 25", y:206 }, { x:"Nov 25", y:142 }, { x:"Dic 25", y:326 }, { x:"Ene 26", y:281 }, { x:"Feb 26", y:234 }, { x:"Mar 26", y:352 }, { x:"Abr 26", y:304 }, { x:"May 26", y:296 }, { x:"Jun 26", y:240 }, { x:"Jul 26", y:182 }, { x:"Ago 26", y:229 }, { x:"Sep 26", y:144 }, { x:"Oct 26", y:129 }, { x:"Nov 26", y:179 }], wide:true, full:true },
         { type:'bar',  title:'Altas por gerencia — mes activo', sub:'Cantidad de altas · Marzo 2026', data: [{ x:"Marcelo Biurra", y:80 }, { x:"Gustavo Cabrera", y:48 }, { x:"Agustín Sbampato", y:74 }, { x:"Ivo Pisaniello", y:0 }, { x:"Lucía Vélez", y:43 }, { x:"Otros", y:107 }], matchKind:'gerencia-mes' },
-        { type:'donut', title:'Distribución de altas por gerencia', sub:'Acumulado del período completo · "Otros" = regionales que ya no est\u00e1n activos', center:"4.280", data: [{ label:"Marcelo Biurra", value:1034 }, { label:"Gustavo Cabrera", value:844 }, { label:"Agustín Sbampato", value:596 }, { label:"Ivo Pisaniello", value:220 }, { label:"Sebastián Calderón", value:104 }, { label:"Lucía Vélez", value:231 }, { label:"Otros", value:1251 }], matchKind:'gerencia-total' },
+        { type:'donut', title:'Distribución de altas por gerencia', sub:'Acumulado del período completo · "Otros" = regionales que ya no est\u00e1n activos', center:"4.459", data: [{ label:"Marcelo Biurra", value:1060 }, { label:"Gustavo Cabrera", value:887 }, { label:"Agustín Sbampato", value:608 }, { label:"Ivo Pisaniello", value:220 }, { label:"Sebastián Calderón", value:176 }, { label:"Lucía Vélez", value:257 }, { label:"Otros", value:1251 }], matchKind:'gerencia-total' },
         { type:'hbar', title:'Top 5 zonales con más altas', sub:'', data: [], matchKind:'top5-zonales' },
         { type:'bar', title:'No presentes por gerencia — mes activo', sub:'Cantidad de no presentes · Marzo 2026', data: [{ x:"Marcelo Biurra", y:0 }, { x:"Gustavo Cabrera", y:2 }, { x:"Agustín Sbampato", y:2 }, { x:"Ivo Pisaniello", y:0 }, { x:"Lucía Vélez", y:0 }, { x:"Otros", y:3 }], matchKind:'no-presentes-gerencia' },
       ],
     },
     abr26: {
       kpis: [
-        { label:'Altas acumuladas', value:"4.280" },
+        { label:'Altas acumuladas', value:"4.459" },
         { label:'Altas — mes activo', value:"304" },
         { label:'No presentes — mes activo', value:"6 (2.0%)" },
       ],
       charts: [
-        { type:'line', title:'Altas por mes', sub:'May 2025 – Oct 2026 · total del período', data: [{ x:"May 25", y:285 }, { x:"Jun 25", y:188 }, { x:"Jul 25", y:255 }, { x:"Ago 25", y:220 }, { x:"Sep 25", y:267 }, { x:"Oct 25", y:206 }, { x:"Nov 25", y:142 }, { x:"Dic 25", y:326 }, { x:"Ene 26", y:281 }, { x:"Feb 26", y:234 }, { x:"Mar 26", y:352 }, { x:"Abr 26", y:304 }, { x:"May 26", y:296 }, { x:"Jun 26", y:240 }, { x:"Jul 26", y:182 }, { x:"Ago 26", y:229 }, { x:"Sep 26", y:144 }, { x:"Oct 26", y:129 }], wide:true, full:true },
+        { type:'line', title:'Altas por mes', sub:'May 2025 – Nov 2026 · total del período', data: [{ x:"May 25", y:285 }, { x:"Jun 25", y:188 }, { x:"Jul 25", y:255 }, { x:"Ago 25", y:220 }, { x:"Sep 25", y:267 }, { x:"Oct 25", y:206 }, { x:"Nov 25", y:142 }, { x:"Dic 25", y:326 }, { x:"Ene 26", y:281 }, { x:"Feb 26", y:234 }, { x:"Mar 26", y:352 }, { x:"Abr 26", y:304 }, { x:"May 26", y:296 }, { x:"Jun 26", y:240 }, { x:"Jul 26", y:182 }, { x:"Ago 26", y:229 }, { x:"Sep 26", y:144 }, { x:"Oct 26", y:129 }, { x:"Nov 26", y:179 }], wide:true, full:true },
         { type:'bar',  title:'Altas por gerencia — mes activo', sub:'Cantidad de altas · Abril 2026', data: [{ x:"Marcelo Biurra", y:75 }, { x:"Gustavo Cabrera", y:46 }, { x:"Agustín Sbampato", y:78 }, { x:"Ivo Pisaniello", y:0 }, { x:"Lucía Vélez", y:29 }, { x:"Otros", y:76 }], matchKind:'gerencia-mes' },
-        { type:'donut', title:'Distribución de altas por gerencia', sub:'Acumulado del período completo · "Otros" = regionales que ya no est\u00e1n activos', center:"4.280", data: [{ label:"Marcelo Biurra", value:1034 }, { label:"Gustavo Cabrera", value:844 }, { label:"Agustín Sbampato", value:596 }, { label:"Ivo Pisaniello", value:220 }, { label:"Sebastián Calderón", value:104 }, { label:"Lucía Vélez", value:231 }, { label:"Otros", value:1251 }], matchKind:'gerencia-total' },
+        { type:'donut', title:'Distribución de altas por gerencia', sub:'Acumulado del período completo · "Otros" = regionales que ya no est\u00e1n activos', center:"4.459", data: [{ label:"Marcelo Biurra", value:1060 }, { label:"Gustavo Cabrera", value:887 }, { label:"Agustín Sbampato", value:608 }, { label:"Ivo Pisaniello", value:220 }, { label:"Sebastián Calderón", value:176 }, { label:"Lucía Vélez", value:257 }, { label:"Otros", value:1251 }], matchKind:'gerencia-total' },
         { type:'hbar', title:'Top 5 zonales con más altas', sub:'', data: [], matchKind:'top5-zonales' },
         { type:'bar', title:'No presentes por gerencia — mes activo', sub:'Cantidad de no presentes · Abril 2026', data: [{ x:"Marcelo Biurra", y:0 }, { x:"Gustavo Cabrera", y:2 }, { x:"Agustín Sbampato", y:3 }, { x:"Ivo Pisaniello", y:0 }, { x:"Lucía Vélez", y:1 }, { x:"Otros", y:0 }], matchKind:'no-presentes-gerencia' },
       ],
     },
     may26: {
       kpis: [
-        { label:'Altas acumuladas', value:"4.280" },
+        { label:'Altas acumuladas', value:"4.459" },
         { label:'Altas — mes activo', value:"296" },
         { label:'No presentes — mes activo', value:"15 (5.1%)" },
       ],
       charts: [
-        { type:'line', title:'Altas por mes', sub:'May 2025 – Oct 2026 · total del período', data: [{ x:"May 25", y:285 }, { x:"Jun 25", y:188 }, { x:"Jul 25", y:255 }, { x:"Ago 25", y:220 }, { x:"Sep 25", y:267 }, { x:"Oct 25", y:206 }, { x:"Nov 25", y:142 }, { x:"Dic 25", y:326 }, { x:"Ene 26", y:281 }, { x:"Feb 26", y:234 }, { x:"Mar 26", y:352 }, { x:"Abr 26", y:304 }, { x:"May 26", y:296 }, { x:"Jun 26", y:240 }, { x:"Jul 26", y:182 }, { x:"Ago 26", y:229 }, { x:"Sep 26", y:144 }, { x:"Oct 26", y:129 }], wide:true, full:true },
+        { type:'line', title:'Altas por mes', sub:'May 2025 – Nov 2026 · total del período', data: [{ x:"May 25", y:285 }, { x:"Jun 25", y:188 }, { x:"Jul 25", y:255 }, { x:"Ago 25", y:220 }, { x:"Sep 25", y:267 }, { x:"Oct 25", y:206 }, { x:"Nov 25", y:142 }, { x:"Dic 25", y:326 }, { x:"Ene 26", y:281 }, { x:"Feb 26", y:234 }, { x:"Mar 26", y:352 }, { x:"Abr 26", y:304 }, { x:"May 26", y:296 }, { x:"Jun 26", y:240 }, { x:"Jul 26", y:182 }, { x:"Ago 26", y:229 }, { x:"Sep 26", y:144 }, { x:"Oct 26", y:129 }, { x:"Nov 26", y:179 }], wide:true, full:true },
         { type:'bar',  title:'Altas por gerencia — mes activo', sub:'Cantidad de altas · Mayo 2026', data: [{ x:"Marcelo Biurra", y:73 }, { x:"Gustavo Cabrera", y:50 }, { x:"Agustín Sbampato", y:59 }, { x:"Ivo Pisaniello", y:69 }, { x:"Lucía Vélez", y:19 }, { x:"Otros", y:26 }], matchKind:'gerencia-mes' },
-        { type:'donut', title:'Distribución de altas por gerencia', sub:'Acumulado del período completo · "Otros" = regionales que ya no est\u00e1n activos', center:"4.280", data: [{ label:"Marcelo Biurra", value:1034 }, { label:"Gustavo Cabrera", value:844 }, { label:"Agustín Sbampato", value:596 }, { label:"Ivo Pisaniello", value:220 }, { label:"Sebastián Calderón", value:104 }, { label:"Lucía Vélez", value:231 }, { label:"Otros", value:1251 }], matchKind:'gerencia-total' },
+        { type:'donut', title:'Distribución de altas por gerencia', sub:'Acumulado del período completo · "Otros" = regionales que ya no est\u00e1n activos', center:"4.459", data: [{ label:"Marcelo Biurra", value:1060 }, { label:"Gustavo Cabrera", value:887 }, { label:"Agustín Sbampato", value:608 }, { label:"Ivo Pisaniello", value:220 }, { label:"Sebastián Calderón", value:176 }, { label:"Lucía Vélez", value:257 }, { label:"Otros", value:1251 }], matchKind:'gerencia-total' },
         { type:'hbar', title:'Top 5 zonales con más altas', sub:'', data: [], matchKind:'top5-zonales' },
         { type:'bar', title:'No presentes por gerencia — mes activo', sub:'Cantidad de no presentes · Mayo 2026', data: [{ x:"Marcelo Biurra", y:4 }, { x:"Gustavo Cabrera", y:3 }, { x:"Agustín Sbampato", y:3 }, { x:"Ivo Pisaniello", y:5 }, { x:"Lucía Vélez", y:0 }, { x:"Otros", y:0 }], matchKind:'no-presentes-gerencia' },
       ],
     },
     jun26: {
       kpis: [
-        { label:'Altas acumuladas', value:"4.280" },
+        { label:'Altas acumuladas', value:"4.459" },
         { label:'Altas — mes activo', value:"240" },
         { label:'No presentes — mes activo', value:"10 (4.2%)" },
       ],
       charts: [
-        { type:'line', title:'Altas por mes', sub:'May 2025 – Oct 2026 · total del período', data: [{ x:"May 25", y:285 }, { x:"Jun 25", y:188 }, { x:"Jul 25", y:255 }, { x:"Ago 25", y:220 }, { x:"Sep 25", y:267 }, { x:"Oct 25", y:206 }, { x:"Nov 25", y:142 }, { x:"Dic 25", y:326 }, { x:"Ene 26", y:281 }, { x:"Feb 26", y:234 }, { x:"Mar 26", y:352 }, { x:"Abr 26", y:304 }, { x:"May 26", y:296 }, { x:"Jun 26", y:240 }, { x:"Jul 26", y:182 }, { x:"Ago 26", y:229 }, { x:"Sep 26", y:144 }, { x:"Oct 26", y:129 }], wide:true, full:true },
+        { type:'line', title:'Altas por mes', sub:'May 2025 – Nov 2026 · total del período', data: [{ x:"May 25", y:285 }, { x:"Jun 25", y:188 }, { x:"Jul 25", y:255 }, { x:"Ago 25", y:220 }, { x:"Sep 25", y:267 }, { x:"Oct 25", y:206 }, { x:"Nov 25", y:142 }, { x:"Dic 25", y:326 }, { x:"Ene 26", y:281 }, { x:"Feb 26", y:234 }, { x:"Mar 26", y:352 }, { x:"Abr 26", y:304 }, { x:"May 26", y:296 }, { x:"Jun 26", y:240 }, { x:"Jul 26", y:182 }, { x:"Ago 26", y:229 }, { x:"Sep 26", y:144 }, { x:"Oct 26", y:129 }, { x:"Nov 26", y:179 }], wide:true, full:true },
         { type:'bar',  title:'Altas por gerencia — mes activo', sub:'Cantidad de altas · Junio 2026', data: [{ x:"Marcelo Biurra", y:38 }, { x:"Gustavo Cabrera", y:36 }, { x:"Agustín Sbampato", y:60 }, { x:"Ivo Pisaniello", y:76 }, { x:"Lucía Vélez", y:30 }, { x:"Otros", y:0 }], matchKind:'gerencia-mes' },
-        { type:'donut', title:'Distribución de altas por gerencia', sub:'Acumulado del período completo · "Otros" = regionales que ya no est\u00e1n activos', center:"4.280", data: [{ label:"Marcelo Biurra", value:1034 }, { label:"Gustavo Cabrera", value:844 }, { label:"Agustín Sbampato", value:596 }, { label:"Ivo Pisaniello", value:220 }, { label:"Sebastián Calderón", value:104 }, { label:"Lucía Vélez", value:231 }, { label:"Otros", value:1251 }], matchKind:'gerencia-total' },
+        { type:'donut', title:'Distribución de altas por gerencia', sub:'Acumulado del período completo · "Otros" = regionales que ya no est\u00e1n activos', center:"4.459", data: [{ label:"Marcelo Biurra", value:1060 }, { label:"Gustavo Cabrera", value:887 }, { label:"Agustín Sbampato", value:608 }, { label:"Ivo Pisaniello", value:220 }, { label:"Sebastián Calderón", value:176 }, { label:"Lucía Vélez", value:257 }, { label:"Otros", value:1251 }], matchKind:'gerencia-total' },
         { type:'hbar', title:'Top 5 zonales con más altas', sub:'', data: [], matchKind:'top5-zonales' },
         { type:'bar', title:'No presentes por gerencia — mes activo', sub:'Cantidad de no presentes · Junio 2026', data: [{ x:"Marcelo Biurra", y:3 }, { x:"Gustavo Cabrera", y:2 }, { x:"Agustín Sbampato", y:1 }, { x:"Ivo Pisaniello", y:3 }, { x:"Lucía Vélez", y:1 }, { x:"Otros", y:0 }], matchKind:'no-presentes-gerencia' },
       ],
     },
     jul26: {
       kpis: [
-        { label:'Altas acumuladas', value:"4.280" },
+        { label:'Altas acumuladas', value:"4.459" },
         { label:'Altas — mes activo', value:"182" },
         { label:'No presentes — mes activo', value:"10 (5.5%)" },
       ],
       charts: [
-        { type:'line', title:'Altas por mes', sub:'May 2025 – Oct 2026 · total del período', data: [{ x:"May 25", y:285 }, { x:"Jun 25", y:188 }, { x:"Jul 25", y:255 }, { x:"Ago 25", y:220 }, { x:"Sep 25", y:267 }, { x:"Oct 25", y:206 }, { x:"Nov 25", y:142 }, { x:"Dic 25", y:326 }, { x:"Ene 26", y:281 }, { x:"Feb 26", y:234 }, { x:"Mar 26", y:352 }, { x:"Abr 26", y:304 }, { x:"May 26", y:296 }, { x:"Jun 26", y:240 }, { x:"Jul 26", y:182 }, { x:"Ago 26", y:229 }, { x:"Sep 26", y:144 }, { x:"Oct 26", y:129 }], wide:true, full:true },
+        { type:'line', title:'Altas por mes', sub:'May 2025 – Nov 2026 · total del período', data: [{ x:"May 25", y:285 }, { x:"Jun 25", y:188 }, { x:"Jul 25", y:255 }, { x:"Ago 25", y:220 }, { x:"Sep 25", y:267 }, { x:"Oct 25", y:206 }, { x:"Nov 25", y:142 }, { x:"Dic 25", y:326 }, { x:"Ene 26", y:281 }, { x:"Feb 26", y:234 }, { x:"Mar 26", y:352 }, { x:"Abr 26", y:304 }, { x:"May 26", y:296 }, { x:"Jun 26", y:240 }, { x:"Jul 26", y:182 }, { x:"Ago 26", y:229 }, { x:"Sep 26", y:144 }, { x:"Oct 26", y:129 }, { x:"Nov 26", y:179 }], wide:true, full:true },
         { type:'bar',  title:'Altas por gerencia — mes activo', sub:'Cantidad de altas · Julio 2026', data: [{ x:"Marcelo Biurra", y:46 }, { x:"Gustavo Cabrera", y:28 }, { x:"Agustín Sbampato", y:25 }, { x:"Ivo Pisaniello", y:75 }, { x:"Lucía Vélez", y:8 }, { x:"Otros", y:0 }], matchKind:'gerencia-mes' },
-        { type:'donut', title:'Distribución de altas por gerencia', sub:'Acumulado del período completo · "Otros" = regionales que ya no est\u00e1n activos', center:"4.280", data: [{ label:"Marcelo Biurra", value:1034 }, { label:"Gustavo Cabrera", value:844 }, { label:"Agustín Sbampato", value:596 }, { label:"Ivo Pisaniello", value:220 }, { label:"Sebastián Calderón", value:104 }, { label:"Lucía Vélez", value:231 }, { label:"Otros", value:1251 }], matchKind:'gerencia-total' },
+        { type:'donut', title:'Distribución de altas por gerencia', sub:'Acumulado del período completo · "Otros" = regionales que ya no est\u00e1n activos', center:"4.459", data: [{ label:"Marcelo Biurra", value:1060 }, { label:"Gustavo Cabrera", value:887 }, { label:"Agustín Sbampato", value:608 }, { label:"Ivo Pisaniello", value:220 }, { label:"Sebastián Calderón", value:176 }, { label:"Lucía Vélez", value:257 }, { label:"Otros", value:1251 }], matchKind:'gerencia-total' },
         { type:'hbar', title:'Top 5 zonales con más altas', sub:'', data: [], matchKind:'top5-zonales' },
         { type:'bar', title:'No presentes por gerencia — mes activo', sub:'Cantidad de no presentes · Julio 2026', data: [{ x:"Marcelo Biurra", y:0 }, { x:"Gustavo Cabrera", y:2 }, { x:"Agustín Sbampato", y:2 }, { x:"Ivo Pisaniello", y:5 }, { x:"Lucía Vélez", y:1 }, { x:"Otros", y:0 }], matchKind:'no-presentes-gerencia' },
       ],
     },
     ago26: {
       kpis: [
-        { label:'Altas acumuladas', value:"4.280" },
+        { label:'Altas acumuladas', value:"4.459" },
         { label:'Altas — mes activo', value:"229" },
         { label:'No presentes — mes activo', value:"5 (2.2%)" },
       ],
       charts: [
-        { type:'line', title:'Altas por mes', sub:'May 2025 – Oct 2026 · total del período', data: [{ x:"May 25", y:285 }, { x:"Jun 25", y:188 }, { x:"Jul 25", y:255 }, { x:"Ago 25", y:220 }, { x:"Sep 25", y:267 }, { x:"Oct 25", y:206 }, { x:"Nov 25", y:142 }, { x:"Dic 25", y:326 }, { x:"Ene 26", y:281 }, { x:"Feb 26", y:234 }, { x:"Mar 26", y:352 }, { x:"Abr 26", y:304 }, { x:"May 26", y:296 }, { x:"Jun 26", y:240 }, { x:"Jul 26", y:182 }, { x:"Ago 26", y:229 }, { x:"Sep 26", y:144 }, { x:"Oct 26", y:129 }], wide:true, full:true },
+        { type:'line', title:'Altas por mes', sub:'May 2025 – Nov 2026 · total del período', data: [{ x:"May 25", y:285 }, { x:"Jun 25", y:188 }, { x:"Jul 25", y:255 }, { x:"Ago 25", y:220 }, { x:"Sep 25", y:267 }, { x:"Oct 25", y:206 }, { x:"Nov 25", y:142 }, { x:"Dic 25", y:326 }, { x:"Ene 26", y:281 }, { x:"Feb 26", y:234 }, { x:"Mar 26", y:352 }, { x:"Abr 26", y:304 }, { x:"May 26", y:296 }, { x:"Jun 26", y:240 }, { x:"Jul 26", y:182 }, { x:"Ago 26", y:229 }, { x:"Sep 26", y:144 }, { x:"Oct 26", y:129 }, { x:"Nov 26", y:179 }], wide:true, full:true },
         { type:'bar',  title:'Altas por gerencia — mes activo', sub:'Cantidad de altas · Agosto 2026', data: [{ x:"Marcelo Biurra", y:54 }, { x:"Gustavo Cabrera", y:48 }, { x:"Agustín Sbampato", y:42 }, { x:"Sebastián Calderón", y:59 }, { x:"Lucía Vélez", y:26 }, { x:"Otros", y:0 }], matchKind:'gerencia-mes' },
-        { type:'donut', title:'Distribución de altas por gerencia', sub:'Acumulado del período completo · "Otros" = regionales que ya no est\u00e1n activos', center:"4.280", data: [{ label:"Marcelo Biurra", value:1034 }, { label:"Gustavo Cabrera", value:844 }, { label:"Agustín Sbampato", value:596 }, { label:"Ivo Pisaniello", value:220 }, { label:"Sebastián Calderón", value:104 }, { label:"Lucía Vélez", value:231 }, { label:"Otros", value:1251 }], matchKind:'gerencia-total' },
+        { type:'donut', title:'Distribución de altas por gerencia', sub:'Acumulado del período completo · "Otros" = regionales que ya no est\u00e1n activos', center:"4.459", data: [{ label:"Marcelo Biurra", value:1060 }, { label:"Gustavo Cabrera", value:887 }, { label:"Agustín Sbampato", value:608 }, { label:"Ivo Pisaniello", value:220 }, { label:"Sebastián Calderón", value:176 }, { label:"Lucía Vélez", value:257 }, { label:"Otros", value:1251 }], matchKind:'gerencia-total' },
         { type:'hbar', title:'Top 5 zonales con más altas', sub:'', data: [], matchKind:'top5-zonales' },
         { type:'bar', title:'No presentes por gerencia — mes activo', sub:'Cantidad de no presentes · Agosto 2026', data: [{ x:"Marcelo Biurra", y:0 }, { x:"Gustavo Cabrera", y:0 }, { x:"Agustín Sbampato", y:2 }, { x:"Sebastián Calderón", y:3 }, { x:"Lucía Vélez", y:0 }, { x:"Otros", y:0 }], matchKind:'no-presentes-gerencia' },
       ],
     },
     sep26: {
       kpis: [
-        { label:'Altas acumuladas', value:"4.280" },
+        { label:'Altas acumuladas', value:"4.459" },
         { label:'Altas — mes activo', value:"144" },
         { label:'No presentes — mes activo', value:"2 (1.4%)" },
       ],
       charts: [
-        { type:'line', title:'Altas por mes', sub:'May 2025 – Oct 2026 · total del período', data: [{ x:"May 25", y:285 }, { x:"Jun 25", y:188 }, { x:"Jul 25", y:255 }, { x:"Ago 25", y:220 }, { x:"Sep 25", y:267 }, { x:"Oct 25", y:206 }, { x:"Nov 25", y:142 }, { x:"Dic 25", y:326 }, { x:"Ene 26", y:281 }, { x:"Feb 26", y:234 }, { x:"Mar 26", y:352 }, { x:"Abr 26", y:304 }, { x:"May 26", y:296 }, { x:"Jun 26", y:240 }, { x:"Jul 26", y:182 }, { x:"Ago 26", y:229 }, { x:"Sep 26", y:144 }, { x:"Oct 26", y:129 }], wide:true, full:true },
+        { type:'line', title:'Altas por mes', sub:'May 2025 – Nov 2026 · total del período', data: [{ x:"May 25", y:285 }, { x:"Jun 25", y:188 }, { x:"Jul 25", y:255 }, { x:"Ago 25", y:220 }, { x:"Sep 25", y:267 }, { x:"Oct 25", y:206 }, { x:"Nov 25", y:142 }, { x:"Dic 25", y:326 }, { x:"Ene 26", y:281 }, { x:"Feb 26", y:234 }, { x:"Mar 26", y:352 }, { x:"Abr 26", y:304 }, { x:"May 26", y:296 }, { x:"Jun 26", y:240 }, { x:"Jul 26", y:182 }, { x:"Ago 26", y:229 }, { x:"Sep 26", y:144 }, { x:"Oct 26", y:129 }, { x:"Nov 26", y:179 }], wide:true, full:true },
         { type:'bar',  title:'Altas por gerencia — mes activo', sub:'Cantidad de altas · Septiembre 2026', data: [{ x:"Marcelo Biurra", y:22 }, { x:"Gustavo Cabrera", y:27 }, { x:"Agustín Sbampato", y:29 }, { x:"Sebastián Calderón", y:28 }, { x:"Lucía Vélez", y:38 }, { x:"Otros", y:0 }], matchKind:'gerencia-mes' },
-        { type:'donut', title:'Distribución de altas por gerencia', sub:'Acumulado del período completo · "Otros" = regionales que ya no est\u00e1n activos', center:"4.280", data: [{ label:"Marcelo Biurra", value:1034 }, { label:"Gustavo Cabrera", value:844 }, { label:"Agustín Sbampato", value:596 }, { label:"Ivo Pisaniello", value:220 }, { label:"Sebastián Calderón", value:104 }, { label:"Lucía Vélez", value:231 }, { label:"Otros", value:1251 }], matchKind:'gerencia-total' },
+        { type:'donut', title:'Distribución de altas por gerencia', sub:'Acumulado del período completo · "Otros" = regionales que ya no est\u00e1n activos', center:"4.459", data: [{ label:"Marcelo Biurra", value:1060 }, { label:"Gustavo Cabrera", value:887 }, { label:"Agustín Sbampato", value:608 }, { label:"Ivo Pisaniello", value:220 }, { label:"Sebastián Calderón", value:176 }, { label:"Lucía Vélez", value:257 }, { label:"Otros", value:1251 }], matchKind:'gerencia-total' },
         { type:'hbar', title:'Top 5 zonales con más altas', sub:'', data: [], matchKind:'top5-zonales' },
         { type:'bar', title:'No presentes por gerencia — mes activo', sub:'Cantidad de no presentes · Septiembre 2026', data: [{ x:"Marcelo Biurra", y:0 }, { x:"Gustavo Cabrera", y:0 }, { x:"Agustín Sbampato", y:0 }, { x:"Sebastián Calderón", y:2 }, { x:"Lucía Vélez", y:0 }, { x:"Otros", y:0 }], matchKind:'no-presentes-gerencia' },
       ],
     },
     oct26: {
       kpis: [
-        { label:'Altas acumuladas', value:"4.280" },
+        { label:'Altas acumuladas', value:"4.459" },
         { label:'Altas — mes activo', value:"129" },
         { label:'No presentes — mes activo', value:"0 (0.0%)" },
       ],
       charts: [
-        { type:'line', title:'Altas por mes', sub:'May 2025 – Oct 2026 · total del período', data: [{ x:"May 25", y:285 }, { x:"Jun 25", y:188 }, { x:"Jul 25", y:255 }, { x:"Ago 25", y:220 }, { x:"Sep 25", y:267 }, { x:"Oct 25", y:206 }, { x:"Nov 25", y:142 }, { x:"Dic 25", y:326 }, { x:"Ene 26", y:281 }, { x:"Feb 26", y:234 }, { x:"Mar 26", y:352 }, { x:"Abr 26", y:304 }, { x:"May 26", y:296 }, { x:"Jun 26", y:240 }, { x:"Jul 26", y:182 }, { x:"Ago 26", y:229 }, { x:"Sep 26", y:144 }, { x:"Oct 26", y:129 }], wide:true, full:true },
+        { type:'line', title:'Altas por mes', sub:'May 2025 – Nov 2026 · total del período', data: [{ x:"May 25", y:285 }, { x:"Jun 25", y:188 }, { x:"Jul 25", y:255 }, { x:"Ago 25", y:220 }, { x:"Sep 25", y:267 }, { x:"Oct 25", y:206 }, { x:"Nov 25", y:142 }, { x:"Dic 25", y:326 }, { x:"Ene 26", y:281 }, { x:"Feb 26", y:234 }, { x:"Mar 26", y:352 }, { x:"Abr 26", y:304 }, { x:"May 26", y:296 }, { x:"Jun 26", y:240 }, { x:"Jul 26", y:182 }, { x:"Ago 26", y:229 }, { x:"Sep 26", y:144 }, { x:"Oct 26", y:129 }, { x:"Nov 26", y:179 }], wide:true, full:true },
         { type:'bar',  title:'Altas por gerencia — mes activo', sub:'Cantidad de altas · Octubre 2026', data: [{ x:"Marcelo Biurra", y:79 }, { x:"Gustavo Cabrera", y:25 }, { x:"Agustín Sbampato", y:8 }, { x:"Sebastián Calderón", y:17 }, { x:"Lucía Vélez", y:0 }, { x:"Otros", y:0 }], matchKind:'gerencia-mes' },
-        { type:'donut', title:'Distribución de altas por gerencia', sub:'Acumulado del período completo · "Otros" = regionales que ya no est\u00e1n activos', center:"4.280", data: [{ label:"Marcelo Biurra", value:1034 }, { label:"Gustavo Cabrera", value:844 }, { label:"Agustín Sbampato", value:596 }, { label:"Ivo Pisaniello", value:220 }, { label:"Sebastián Calderón", value:104 }, { label:"Lucía Vélez", value:231 }, { label:"Otros", value:1251 }], matchKind:'gerencia-total' },
+        { type:'donut', title:'Distribución de altas por gerencia', sub:'Acumulado del período completo · "Otros" = regionales que ya no est\u00e1n activos', center:"4.459", data: [{ label:"Marcelo Biurra", value:1060 }, { label:"Gustavo Cabrera", value:887 }, { label:"Agustín Sbampato", value:608 }, { label:"Ivo Pisaniello", value:220 }, { label:"Sebastián Calderón", value:176 }, { label:"Lucía Vélez", value:257 }, { label:"Otros", value:1251 }], matchKind:'gerencia-total' },
         { type:'hbar', title:'Top 5 zonales con más altas', sub:'', data: [], matchKind:'top5-zonales' },
         { type:'bar', title:'No presentes por gerencia — mes activo', sub:'Cantidad de no presentes · Octubre 2026', data: [{ x:"Marcelo Biurra", y:0 }, { x:"Gustavo Cabrera", y:0 }, { x:"Agustín Sbampato", y:0 }, { x:"Sebastián Calderón", y:0 }, { x:"Lucía Vélez", y:0 }, { x:"Otros", y:0 }], matchKind:'no-presentes-gerencia' },
       ],
+    },
+    nov26: {
+      kpis: [
+        { label:'Altas acumuladas', value:"4.459" },
+        { label:'Altas — mes activo', value:"179" },
+        { label:'No presentes — mes activo', value:'S/D', delta:{ dir:'neutral', text:'Sin listado nominal de Nov 2026' } },
+      ],
+      charts: [
+        { type:'line', title:'Altas por mes', sub:'May 2025 – Nov 2026 · total del período', data: [{ x:"May 25", y:285 }, { x:"Jun 25", y:188 }, { x:"Jul 25", y:255 }, { x:"Ago 25", y:220 }, { x:"Sep 25", y:267 }, { x:"Oct 25", y:206 }, { x:"Nov 25", y:142 }, { x:"Dic 25", y:326 }, { x:"Ene 26", y:281 }, { x:"Feb 26", y:234 }, { x:"Mar 26", y:352 }, { x:"Abr 26", y:304 }, { x:"May 26", y:296 }, { x:"Jun 26", y:240 }, { x:"Jul 26", y:182 }, { x:"Ago 26", y:229 }, { x:"Sep 26", y:144 }, { x:"Oct 26", y:129 }, { x:"Nov 26", y:179 }], wide:true, full:true },
+        { type:'bar',  title:'Altas por gerencia — mes activo', sub:'Cantidad de altas · Noviembre 2026 (tabla de rotación)', data: [{ x:"Marcelo Biurra", y:26 }, { x:"Gustavo Cabrera", y:43 }, { x:"Agustín Sbampato", y:12 }, { x:"Sebastián Calderón", y:72 }, { x:"Lucía Vélez", y:26 }, { x:"Otros", y:0 }], matchKind:'gerencia-mes' },
+        { type:'donut', title:'Distribución de altas por gerencia', sub:'Acumulado del período completo · "Otros" = regionales que ya no est\u00e1n activos', center:"4.459", data: [{ label:"Marcelo Biurra", value:1060 }, { label:"Gustavo Cabrera", value:887 }, { label:"Agustín Sbampato", value:608 }, { label:"Ivo Pisaniello", value:220 }, { label:"Sebastián Calderón", value:176 }, { label:"Lucía Vélez", value:257 }, { label:"Otros", value:1251 }], matchKind:'gerencia-total' },
+        { type:'hbar', title:'Top 5 zonales con más altas', sub:'', data: [], matchKind:'top5-zonales' },
+              ],
     },
   },
   extremas: {
     may25: {
       kpis: [
-        { label:'Altas acumuladas', value:"3.423" },
+        { label:'Altas acumuladas', value:"3.560" },
         { label:'Altas — mes activo', value:"48" },
         { label:'No presentes — mes activo', value:"1 (2.1%)" },
       ],
       charts: [
-        { type:'line', title:'Altas por mes', sub:'May 2025 – Oct 2026 · total del período', data: [{ x:"May 25", y:48 }, { x:"Jun 25", y:124 }, { x:"Jul 25", y:207 }, { x:"Ago 25", y:232 }, { x:"Sep 25", y:182 }, { x:"Oct 25", y:120 }, { x:"Nov 25", y:64 }, { x:"Dic 25", y:388 }, { x:"Ene 26", y:220 }, { x:"Feb 26", y:160 }, { x:"Mar 26", y:289 }, { x:"Abr 26", y:183 }, { x:"May 26", y:220 }, { x:"Jun 26", y:216 }, { x:"Jul 26", y:223 }, { x:"Ago 26", y:228 }, { x:"Sep 26", y:149 }, { x:"Oct 26", y:170 }], wide:true, full:true },
+        { type:'line', title:'Altas por mes', sub:'May 2025 – Nov 2026 · total del período', data: [{ x:"May 25", y:48 }, { x:"Jun 25", y:124 }, { x:"Jul 25", y:207 }, { x:"Ago 25", y:232 }, { x:"Sep 25", y:182 }, { x:"Oct 25", y:120 }, { x:"Nov 25", y:64 }, { x:"Dic 25", y:388 }, { x:"Ene 26", y:220 }, { x:"Feb 26", y:160 }, { x:"Mar 26", y:289 }, { x:"Abr 26", y:183 }, { x:"May 26", y:220 }, { x:"Jun 26", y:216 }, { x:"Jul 26", y:223 }, { x:"Ago 26", y:228 }, { x:"Sep 26", y:149 }, { x:"Oct 26", y:170 }, { x:"Nov 26", y:137 }], wide:true, full:true },
         { type:'bar',  title:'Altas por gerencia — mes activo', sub:'Cantidad de altas · Mayo 2025', data: [{ x:"Facundo Aramburo", y:27 }, { x:"Federico Gómez", y:20 }, { x:"Gustavo Gómez", y:1 }], matchKind:'gerencia-mes' },
-        { type:'donut', title:'Distribución de altas por gerencia', sub:'Acumulado del período completo', center:"3.423", data: [{ label:"Facundo Aramburo", value:1575 }, { label:"Federico Gómez", value:1211 }, { label:"Gustavo Gómez", value:637 }], matchKind:'gerencia-total' },
+        { type:'donut', title:'Distribución de altas por gerencia', sub:'Acumulado del período completo', center:"3.560", data: [{ label:"Facundo Aramburo", value:1615 }, { label:"Federico Gómez", value:1244 }, { label:"Gustavo Gómez", value:701 }], matchKind:'gerencia-total' },
         { type:'hbar', title:'Top 5 zonales con más altas', sub:'', data: [], matchKind:'top5-zonales' },
         { type:'bar', title:'No presentes por gerencia — mes activo', sub:'Cantidad de no presentes · Mayo 2025', data: [{ x:"Facundo Aramburo", y:1 }, { x:"Federico Gómez", y:0 }, { x:"Gustavo Gómez", y:0 }], matchKind:'no-presentes-gerencia' },
       ],
     },
     jun25: {
       kpis: [
-        { label:'Altas acumuladas', value:"3.423" },
+        { label:'Altas acumuladas', value:"3.560" },
         { label:'Altas — mes activo', value:"124" },
         { label:'No presentes — mes activo', value:"9 (7.3%)" },
       ],
       charts: [
-        { type:'line', title:'Altas por mes', sub:'May 2025 – Oct 2026 · total del período', data: [{ x:"May 25", y:48 }, { x:"Jun 25", y:124 }, { x:"Jul 25", y:207 }, { x:"Ago 25", y:232 }, { x:"Sep 25", y:182 }, { x:"Oct 25", y:120 }, { x:"Nov 25", y:64 }, { x:"Dic 25", y:388 }, { x:"Ene 26", y:220 }, { x:"Feb 26", y:160 }, { x:"Mar 26", y:289 }, { x:"Abr 26", y:183 }, { x:"May 26", y:220 }, { x:"Jun 26", y:216 }, { x:"Jul 26", y:223 }, { x:"Ago 26", y:228 }, { x:"Sep 26", y:149 }, { x:"Oct 26", y:170 }], wide:true, full:true },
+        { type:'line', title:'Altas por mes', sub:'May 2025 – Nov 2026 · total del período', data: [{ x:"May 25", y:48 }, { x:"Jun 25", y:124 }, { x:"Jul 25", y:207 }, { x:"Ago 25", y:232 }, { x:"Sep 25", y:182 }, { x:"Oct 25", y:120 }, { x:"Nov 25", y:64 }, { x:"Dic 25", y:388 }, { x:"Ene 26", y:220 }, { x:"Feb 26", y:160 }, { x:"Mar 26", y:289 }, { x:"Abr 26", y:183 }, { x:"May 26", y:220 }, { x:"Jun 26", y:216 }, { x:"Jul 26", y:223 }, { x:"Ago 26", y:228 }, { x:"Sep 26", y:149 }, { x:"Oct 26", y:170 }, { x:"Nov 26", y:137 }], wide:true, full:true },
         { type:'bar',  title:'Altas por gerencia — mes activo', sub:'Cantidad de altas · Junio 2025', data: [{ x:"Facundo Aramburo", y:66 }, { x:"Federico Gómez", y:58 }, { x:"Gustavo Gómez", y:0 }], matchKind:'gerencia-mes' },
-        { type:'donut', title:'Distribución de altas por gerencia', sub:'Acumulado del período completo', center:"3.423", data: [{ label:"Facundo Aramburo", value:1575 }, { label:"Federico Gómez", value:1211 }, { label:"Gustavo Gómez", value:637 }], matchKind:'gerencia-total' },
+        { type:'donut', title:'Distribución de altas por gerencia', sub:'Acumulado del período completo', center:"3.560", data: [{ label:"Facundo Aramburo", value:1615 }, { label:"Federico Gómez", value:1244 }, { label:"Gustavo Gómez", value:701 }], matchKind:'gerencia-total' },
         { type:'hbar', title:'Top 5 zonales con más altas', sub:'', data: [], matchKind:'top5-zonales' },
         { type:'bar', title:'No presentes por gerencia — mes activo', sub:'Cantidad de no presentes · Junio 2025', data: [{ x:"Facundo Aramburo", y:5 }, { x:"Federico Gómez", y:4 }, { x:"Gustavo Gómez", y:0 }], matchKind:'no-presentes-gerencia' },
       ],
     },
     jul25: {
       kpis: [
-        { label:'Altas acumuladas', value:"3.423" },
+        { label:'Altas acumuladas', value:"3.560" },
         { label:'Altas — mes activo', value:"207" },
         { label:'No presentes — mes activo', value:"10 (4.8%)" },
       ],
       charts: [
-        { type:'line', title:'Altas por mes', sub:'May 2025 – Oct 2026 · total del período', data: [{ x:"May 25", y:48 }, { x:"Jun 25", y:124 }, { x:"Jul 25", y:207 }, { x:"Ago 25", y:232 }, { x:"Sep 25", y:182 }, { x:"Oct 25", y:120 }, { x:"Nov 25", y:64 }, { x:"Dic 25", y:388 }, { x:"Ene 26", y:220 }, { x:"Feb 26", y:160 }, { x:"Mar 26", y:289 }, { x:"Abr 26", y:183 }, { x:"May 26", y:220 }, { x:"Jun 26", y:216 }, { x:"Jul 26", y:223 }, { x:"Ago 26", y:228 }, { x:"Sep 26", y:149 }, { x:"Oct 26", y:170 }], wide:true, full:true },
+        { type:'line', title:'Altas por mes', sub:'May 2025 – Nov 2026 · total del período', data: [{ x:"May 25", y:48 }, { x:"Jun 25", y:124 }, { x:"Jul 25", y:207 }, { x:"Ago 25", y:232 }, { x:"Sep 25", y:182 }, { x:"Oct 25", y:120 }, { x:"Nov 25", y:64 }, { x:"Dic 25", y:388 }, { x:"Ene 26", y:220 }, { x:"Feb 26", y:160 }, { x:"Mar 26", y:289 }, { x:"Abr 26", y:183 }, { x:"May 26", y:220 }, { x:"Jun 26", y:216 }, { x:"Jul 26", y:223 }, { x:"Ago 26", y:228 }, { x:"Sep 26", y:149 }, { x:"Oct 26", y:170 }, { x:"Nov 26", y:137 }], wide:true, full:true },
         { type:'bar',  title:'Altas por gerencia — mes activo', sub:'Cantidad de altas · Julio 2025', data: [{ x:"Facundo Aramburo", y:113 }, { x:"Federico Gómez", y:94 }, { x:"Gustavo Gómez", y:0 }], matchKind:'gerencia-mes' },
-        { type:'donut', title:'Distribución de altas por gerencia', sub:'Acumulado del período completo', center:"3.423", data: [{ label:"Facundo Aramburo", value:1575 }, { label:"Federico Gómez", value:1211 }, { label:"Gustavo Gómez", value:637 }], matchKind:'gerencia-total' },
+        { type:'donut', title:'Distribución de altas por gerencia', sub:'Acumulado del período completo', center:"3.560", data: [{ label:"Facundo Aramburo", value:1615 }, { label:"Federico Gómez", value:1244 }, { label:"Gustavo Gómez", value:701 }], matchKind:'gerencia-total' },
         { type:'hbar', title:'Top 5 zonales con más altas', sub:'', data: [], matchKind:'top5-zonales' },
         { type:'bar', title:'No presentes por gerencia — mes activo', sub:'Cantidad de no presentes · Julio 2025', data: [{ x:"Facundo Aramburo", y:6 }, { x:"Federico Gómez", y:4 }, { x:"Gustavo Gómez", y:0 }], matchKind:'no-presentes-gerencia' },
       ],
     },
     ago25: {
       kpis: [
-        { label:'Altas acumuladas', value:"3.423" },
+        { label:'Altas acumuladas', value:"3.560" },
         { label:'Altas — mes activo', value:"232" },
         { label:'No presentes — mes activo', value:"12 (5.2%)" },
       ],
       charts: [
-        { type:'line', title:'Altas por mes', sub:'May 2025 – Oct 2026 · total del período', data: [{ x:"May 25", y:48 }, { x:"Jun 25", y:124 }, { x:"Jul 25", y:207 }, { x:"Ago 25", y:232 }, { x:"Sep 25", y:182 }, { x:"Oct 25", y:120 }, { x:"Nov 25", y:64 }, { x:"Dic 25", y:388 }, { x:"Ene 26", y:220 }, { x:"Feb 26", y:160 }, { x:"Mar 26", y:289 }, { x:"Abr 26", y:183 }, { x:"May 26", y:220 }, { x:"Jun 26", y:216 }, { x:"Jul 26", y:223 }, { x:"Ago 26", y:228 }, { x:"Sep 26", y:149 }, { x:"Oct 26", y:170 }], wide:true, full:true },
+        { type:'line', title:'Altas por mes', sub:'May 2025 – Nov 2026 · total del período', data: [{ x:"May 25", y:48 }, { x:"Jun 25", y:124 }, { x:"Jul 25", y:207 }, { x:"Ago 25", y:232 }, { x:"Sep 25", y:182 }, { x:"Oct 25", y:120 }, { x:"Nov 25", y:64 }, { x:"Dic 25", y:388 }, { x:"Ene 26", y:220 }, { x:"Feb 26", y:160 }, { x:"Mar 26", y:289 }, { x:"Abr 26", y:183 }, { x:"May 26", y:220 }, { x:"Jun 26", y:216 }, { x:"Jul 26", y:223 }, { x:"Ago 26", y:228 }, { x:"Sep 26", y:149 }, { x:"Oct 26", y:170 }, { x:"Nov 26", y:137 }], wide:true, full:true },
         { type:'bar',  title:'Altas por gerencia — mes activo', sub:'Cantidad de altas · Agosto 2025', data: [{ x:"Facundo Aramburo", y:121 }, { x:"Federico Gómez", y:111 }, { x:"Gustavo Gómez", y:0 }], matchKind:'gerencia-mes' },
-        { type:'donut', title:'Distribución de altas por gerencia', sub:'Acumulado del período completo', center:"3.423", data: [{ label:"Facundo Aramburo", value:1575 }, { label:"Federico Gómez", value:1211 }, { label:"Gustavo Gómez", value:637 }], matchKind:'gerencia-total' },
+        { type:'donut', title:'Distribución de altas por gerencia', sub:'Acumulado del período completo', center:"3.560", data: [{ label:"Facundo Aramburo", value:1615 }, { label:"Federico Gómez", value:1244 }, { label:"Gustavo Gómez", value:701 }], matchKind:'gerencia-total' },
         { type:'hbar', title:'Top 5 zonales con más altas', sub:'', data: [], matchKind:'top5-zonales' },
         { type:'bar', title:'No presentes por gerencia — mes activo', sub:'Cantidad de no presentes · Agosto 2025', data: [{ x:"Facundo Aramburo", y:4 }, { x:"Federico Gómez", y:8 }, { x:"Gustavo Gómez", y:0 }], matchKind:'no-presentes-gerencia' },
       ],
     },
     sep25: {
       kpis: [
-        { label:'Altas acumuladas', value:"3.423" },
+        { label:'Altas acumuladas', value:"3.560" },
         { label:'Altas — mes activo', value:"182" },
         { label:'No presentes — mes activo', value:"12 (6.6%)" },
       ],
       charts: [
-        { type:'line', title:'Altas por mes', sub:'May 2025 – Oct 2026 · total del período', data: [{ x:"May 25", y:48 }, { x:"Jun 25", y:124 }, { x:"Jul 25", y:207 }, { x:"Ago 25", y:232 }, { x:"Sep 25", y:182 }, { x:"Oct 25", y:120 }, { x:"Nov 25", y:64 }, { x:"Dic 25", y:388 }, { x:"Ene 26", y:220 }, { x:"Feb 26", y:160 }, { x:"Mar 26", y:289 }, { x:"Abr 26", y:183 }, { x:"May 26", y:220 }, { x:"Jun 26", y:216 }, { x:"Jul 26", y:223 }, { x:"Ago 26", y:228 }, { x:"Sep 26", y:149 }, { x:"Oct 26", y:170 }], wide:true, full:true },
+        { type:'line', title:'Altas por mes', sub:'May 2025 – Nov 2026 · total del período', data: [{ x:"May 25", y:48 }, { x:"Jun 25", y:124 }, { x:"Jul 25", y:207 }, { x:"Ago 25", y:232 }, { x:"Sep 25", y:182 }, { x:"Oct 25", y:120 }, { x:"Nov 25", y:64 }, { x:"Dic 25", y:388 }, { x:"Ene 26", y:220 }, { x:"Feb 26", y:160 }, { x:"Mar 26", y:289 }, { x:"Abr 26", y:183 }, { x:"May 26", y:220 }, { x:"Jun 26", y:216 }, { x:"Jul 26", y:223 }, { x:"Ago 26", y:228 }, { x:"Sep 26", y:149 }, { x:"Oct 26", y:170 }, { x:"Nov 26", y:137 }], wide:true, full:true },
         { type:'bar',  title:'Altas por gerencia — mes activo', sub:'Cantidad de altas · Septiembre 2025', data: [{ x:"Facundo Aramburo", y:94 }, { x:"Federico Gómez", y:88 }, { x:"Gustavo Gómez", y:0 }], matchKind:'gerencia-mes' },
-        { type:'donut', title:'Distribución de altas por gerencia', sub:'Acumulado del período completo', center:"3.423", data: [{ label:"Facundo Aramburo", value:1575 }, { label:"Federico Gómez", value:1211 }, { label:"Gustavo Gómez", value:637 }], matchKind:'gerencia-total' },
+        { type:'donut', title:'Distribución de altas por gerencia', sub:'Acumulado del período completo', center:"3.560", data: [{ label:"Facundo Aramburo", value:1615 }, { label:"Federico Gómez", value:1244 }, { label:"Gustavo Gómez", value:701 }], matchKind:'gerencia-total' },
         { type:'hbar', title:'Top 5 zonales con más altas', sub:'', data: [], matchKind:'top5-zonales' },
         { type:'bar', title:'No presentes por gerencia — mes activo', sub:'Cantidad de no presentes · Septiembre 2025', data: [{ x:"Facundo Aramburo", y:7 }, { x:"Federico Gómez", y:5 }, { x:"Gustavo Gómez", y:0 }], matchKind:'no-presentes-gerencia' },
       ],
     },
     oct25: {
       kpis: [
-        { label:'Altas acumuladas', value:"3.423" },
+        { label:'Altas acumuladas', value:"3.560" },
         { label:'Altas — mes activo', value:"120" },
         { label:'No presentes — mes activo', value:"15 (12.5%)" },
       ],
       charts: [
-        { type:'line', title:'Altas por mes', sub:'May 2025 – Oct 2026 · total del período', data: [{ x:"May 25", y:48 }, { x:"Jun 25", y:124 }, { x:"Jul 25", y:207 }, { x:"Ago 25", y:232 }, { x:"Sep 25", y:182 }, { x:"Oct 25", y:120 }, { x:"Nov 25", y:64 }, { x:"Dic 25", y:388 }, { x:"Ene 26", y:220 }, { x:"Feb 26", y:160 }, { x:"Mar 26", y:289 }, { x:"Abr 26", y:183 }, { x:"May 26", y:220 }, { x:"Jun 26", y:216 }, { x:"Jul 26", y:223 }, { x:"Ago 26", y:228 }, { x:"Sep 26", y:149 }, { x:"Oct 26", y:170 }], wide:true, full:true },
+        { type:'line', title:'Altas por mes', sub:'May 2025 – Nov 2026 · total del período', data: [{ x:"May 25", y:48 }, { x:"Jun 25", y:124 }, { x:"Jul 25", y:207 }, { x:"Ago 25", y:232 }, { x:"Sep 25", y:182 }, { x:"Oct 25", y:120 }, { x:"Nov 25", y:64 }, { x:"Dic 25", y:388 }, { x:"Ene 26", y:220 }, { x:"Feb 26", y:160 }, { x:"Mar 26", y:289 }, { x:"Abr 26", y:183 }, { x:"May 26", y:220 }, { x:"Jun 26", y:216 }, { x:"Jul 26", y:223 }, { x:"Ago 26", y:228 }, { x:"Sep 26", y:149 }, { x:"Oct 26", y:170 }, { x:"Nov 26", y:137 }], wide:true, full:true },
         { type:'bar',  title:'Altas por gerencia — mes activo', sub:'Cantidad de altas · Octubre 2025', data: [{ x:"Facundo Aramburo", y:82 }, { x:"Federico Gómez", y:38 }, { x:"Gustavo Gómez", y:0 }], matchKind:'gerencia-mes' },
-        { type:'donut', title:'Distribución de altas por gerencia', sub:'Acumulado del período completo', center:"3.423", data: [{ label:"Facundo Aramburo", value:1575 }, { label:"Federico Gómez", value:1211 }, { label:"Gustavo Gómez", value:637 }], matchKind:'gerencia-total' },
+        { type:'donut', title:'Distribución de altas por gerencia', sub:'Acumulado del período completo', center:"3.560", data: [{ label:"Facundo Aramburo", value:1615 }, { label:"Federico Gómez", value:1244 }, { label:"Gustavo Gómez", value:701 }], matchKind:'gerencia-total' },
         { type:'hbar', title:'Top 5 zonales con más altas', sub:'', data: [], matchKind:'top5-zonales' },
         { type:'bar', title:'No presentes por gerencia — mes activo', sub:'Cantidad de no presentes · Octubre 2025', data: [{ x:"Facundo Aramburo", y:11 }, { x:"Federico Gómez", y:4 }, { x:"Gustavo Gómez", y:0 }], matchKind:'no-presentes-gerencia' },
       ],
     },
     nov25: {
       kpis: [
-        { label:'Altas acumuladas', value:"3.423" },
+        { label:'Altas acumuladas', value:"3.560" },
         { label:'Altas — mes activo', value:"64" },
         { label:'No presentes — mes activo', value:"5 (7.8%)" },
       ],
       charts: [
-        { type:'line', title:'Altas por mes', sub:'May 2025 – Oct 2026 · total del período', data: [{ x:"May 25", y:48 }, { x:"Jun 25", y:124 }, { x:"Jul 25", y:207 }, { x:"Ago 25", y:232 }, { x:"Sep 25", y:182 }, { x:"Oct 25", y:120 }, { x:"Nov 25", y:64 }, { x:"Dic 25", y:388 }, { x:"Ene 26", y:220 }, { x:"Feb 26", y:160 }, { x:"Mar 26", y:289 }, { x:"Abr 26", y:183 }, { x:"May 26", y:220 }, { x:"Jun 26", y:216 }, { x:"Jul 26", y:223 }, { x:"Ago 26", y:228 }, { x:"Sep 26", y:149 }, { x:"Oct 26", y:170 }], wide:true, full:true },
+        { type:'line', title:'Altas por mes', sub:'May 2025 – Nov 2026 · total del período', data: [{ x:"May 25", y:48 }, { x:"Jun 25", y:124 }, { x:"Jul 25", y:207 }, { x:"Ago 25", y:232 }, { x:"Sep 25", y:182 }, { x:"Oct 25", y:120 }, { x:"Nov 25", y:64 }, { x:"Dic 25", y:388 }, { x:"Ene 26", y:220 }, { x:"Feb 26", y:160 }, { x:"Mar 26", y:289 }, { x:"Abr 26", y:183 }, { x:"May 26", y:220 }, { x:"Jun 26", y:216 }, { x:"Jul 26", y:223 }, { x:"Ago 26", y:228 }, { x:"Sep 26", y:149 }, { x:"Oct 26", y:170 }, { x:"Nov 26", y:137 }], wide:true, full:true },
         { type:'bar',  title:'Altas por gerencia — mes activo', sub:'Cantidad de altas · Noviembre 2025', data: [{ x:"Facundo Aramburo", y:50 }, { x:"Federico Gómez", y:14 }, { x:"Gustavo Gómez", y:0 }], matchKind:'gerencia-mes' },
-        { type:'donut', title:'Distribución de altas por gerencia', sub:'Acumulado del período completo', center:"3.423", data: [{ label:"Facundo Aramburo", value:1575 }, { label:"Federico Gómez", value:1211 }, { label:"Gustavo Gómez", value:637 }], matchKind:'gerencia-total' },
+        { type:'donut', title:'Distribución de altas por gerencia', sub:'Acumulado del período completo', center:"3.560", data: [{ label:"Facundo Aramburo", value:1615 }, { label:"Federico Gómez", value:1244 }, { label:"Gustavo Gómez", value:701 }], matchKind:'gerencia-total' },
         { type:'hbar', title:'Top 5 zonales con más altas', sub:'', data: [], matchKind:'top5-zonales' },
         { type:'bar', title:'No presentes por gerencia — mes activo', sub:'Cantidad de no presentes · Noviembre 2025', data: [{ x:"Facundo Aramburo", y:3 }, { x:"Federico Gómez", y:2 }, { x:"Gustavo Gómez", y:0 }], matchKind:'no-presentes-gerencia' },
       ],
     },
     dic25: {
       kpis: [
-        { label:'Altas acumuladas', value:"3.423" },
+        { label:'Altas acumuladas', value:"3.560" },
         { label:'Altas — mes activo', value:"388" },
         { label:'No presentes — mes activo', value:"21 (5.4%)" },
       ],
       charts: [
-        { type:'line', title:'Altas por mes', sub:'May 2025 – Oct 2026 · total del período', data: [{ x:"May 25", y:48 }, { x:"Jun 25", y:124 }, { x:"Jul 25", y:207 }, { x:"Ago 25", y:232 }, { x:"Sep 25", y:182 }, { x:"Oct 25", y:120 }, { x:"Nov 25", y:64 }, { x:"Dic 25", y:388 }, { x:"Ene 26", y:220 }, { x:"Feb 26", y:160 }, { x:"Mar 26", y:289 }, { x:"Abr 26", y:183 }, { x:"May 26", y:220 }, { x:"Jun 26", y:216 }, { x:"Jul 26", y:223 }, { x:"Ago 26", y:228 }, { x:"Sep 26", y:149 }, { x:"Oct 26", y:170 }], wide:true, full:true },
+        { type:'line', title:'Altas por mes', sub:'May 2025 – Nov 2026 · total del período', data: [{ x:"May 25", y:48 }, { x:"Jun 25", y:124 }, { x:"Jul 25", y:207 }, { x:"Ago 25", y:232 }, { x:"Sep 25", y:182 }, { x:"Oct 25", y:120 }, { x:"Nov 25", y:64 }, { x:"Dic 25", y:388 }, { x:"Ene 26", y:220 }, { x:"Feb 26", y:160 }, { x:"Mar 26", y:289 }, { x:"Abr 26", y:183 }, { x:"May 26", y:220 }, { x:"Jun 26", y:216 }, { x:"Jul 26", y:223 }, { x:"Ago 26", y:228 }, { x:"Sep 26", y:149 }, { x:"Oct 26", y:170 }, { x:"Nov 26", y:137 }], wide:true, full:true },
         { type:'bar',  title:'Altas por gerencia — mes activo', sub:'Cantidad de altas · Diciembre 2025', data: [{ x:"Facundo Aramburo", y:250 }, { x:"Federico Gómez", y:79 }, { x:"Gustavo Gómez", y:59 }], matchKind:'gerencia-mes' },
-        { type:'donut', title:'Distribución de altas por gerencia', sub:'Acumulado del período completo', center:"3.423", data: [{ label:"Facundo Aramburo", value:1575 }, { label:"Federico Gómez", value:1211 }, { label:"Gustavo Gómez", value:637 }], matchKind:'gerencia-total' },
+        { type:'donut', title:'Distribución de altas por gerencia', sub:'Acumulado del período completo', center:"3.560", data: [{ label:"Facundo Aramburo", value:1615 }, { label:"Federico Gómez", value:1244 }, { label:"Gustavo Gómez", value:701 }], matchKind:'gerencia-total' },
         { type:'hbar', title:'Top 5 zonales con más altas', sub:'', data: [], matchKind:'top5-zonales' },
         { type:'bar', title:'No presentes por gerencia — mes activo', sub:'Cantidad de no presentes · Diciembre 2025', data: [{ x:"Facundo Aramburo", y:16 }, { x:"Federico Gómez", y:1 }, { x:"Gustavo Gómez", y:4 }], matchKind:'no-presentes-gerencia' },
       ],
     },
     ene26: {
       kpis: [
-        { label:'Altas acumuladas', value:"3.423" },
+        { label:'Altas acumuladas', value:"3.560" },
         { label:'Altas — mes activo', value:"220" },
         { label:'No presentes — mes activo', value:"17 (7.7%)" },
       ],
       charts: [
-        { type:'line', title:'Altas por mes', sub:'May 2025 – Oct 2026 · total del período', data: [{ x:"May 25", y:48 }, { x:"Jun 25", y:124 }, { x:"Jul 25", y:207 }, { x:"Ago 25", y:232 }, { x:"Sep 25", y:182 }, { x:"Oct 25", y:120 }, { x:"Nov 25", y:64 }, { x:"Dic 25", y:388 }, { x:"Ene 26", y:220 }, { x:"Feb 26", y:160 }, { x:"Mar 26", y:289 }, { x:"Abr 26", y:183 }, { x:"May 26", y:220 }, { x:"Jun 26", y:216 }, { x:"Jul 26", y:223 }, { x:"Ago 26", y:228 }, { x:"Sep 26", y:149 }, { x:"Oct 26", y:170 }], wide:true, full:true },
+        { type:'line', title:'Altas por mes', sub:'May 2025 – Nov 2026 · total del período', data: [{ x:"May 25", y:48 }, { x:"Jun 25", y:124 }, { x:"Jul 25", y:207 }, { x:"Ago 25", y:232 }, { x:"Sep 25", y:182 }, { x:"Oct 25", y:120 }, { x:"Nov 25", y:64 }, { x:"Dic 25", y:388 }, { x:"Ene 26", y:220 }, { x:"Feb 26", y:160 }, { x:"Mar 26", y:289 }, { x:"Abr 26", y:183 }, { x:"May 26", y:220 }, { x:"Jun 26", y:216 }, { x:"Jul 26", y:223 }, { x:"Ago 26", y:228 }, { x:"Sep 26", y:149 }, { x:"Oct 26", y:170 }, { x:"Nov 26", y:137 }], wide:true, full:true },
         { type:'bar',  title:'Altas por gerencia — mes activo', sub:'Cantidad de altas · Enero 2026', data: [{ x:"Facundo Aramburo", y:93 }, { x:"Federico Gómez", y:82 }, { x:"Gustavo Gómez", y:45 }], matchKind:'gerencia-mes' },
-        { type:'donut', title:'Distribución de altas por gerencia', sub:'Acumulado del período completo', center:"3.423", data: [{ label:"Facundo Aramburo", value:1575 }, { label:"Federico Gómez", value:1211 }, { label:"Gustavo Gómez", value:637 }], matchKind:'gerencia-total' },
+        { type:'donut', title:'Distribución de altas por gerencia', sub:'Acumulado del período completo', center:"3.560", data: [{ label:"Facundo Aramburo", value:1615 }, { label:"Federico Gómez", value:1244 }, { label:"Gustavo Gómez", value:701 }], matchKind:'gerencia-total' },
         { type:'hbar', title:'Top 5 zonales con más altas', sub:'', data: [], matchKind:'top5-zonales' },
         { type:'bar', title:'No presentes por gerencia — mes activo', sub:'Cantidad de no presentes · Enero 2026', data: [{ x:"Facundo Aramburo", y:8 }, { x:"Federico Gómez", y:5 }, { x:"Gustavo Gómez", y:4 }], matchKind:'no-presentes-gerencia' },
       ],
     },
     feb26: {
       kpis: [
-        { label:'Altas acumuladas', value:"3.423" },
+        { label:'Altas acumuladas', value:"3.560" },
         { label:'Altas — mes activo', value:"160" },
         { label:'No presentes — mes activo', value:"14 (8.8%)" },
       ],
       charts: [
-        { type:'line', title:'Altas por mes', sub:'May 2025 – Oct 2026 · total del período', data: [{ x:"May 25", y:48 }, { x:"Jun 25", y:124 }, { x:"Jul 25", y:207 }, { x:"Ago 25", y:232 }, { x:"Sep 25", y:182 }, { x:"Oct 25", y:120 }, { x:"Nov 25", y:64 }, { x:"Dic 25", y:388 }, { x:"Ene 26", y:220 }, { x:"Feb 26", y:160 }, { x:"Mar 26", y:289 }, { x:"Abr 26", y:183 }, { x:"May 26", y:220 }, { x:"Jun 26", y:216 }, { x:"Jul 26", y:223 }, { x:"Ago 26", y:228 }, { x:"Sep 26", y:149 }, { x:"Oct 26", y:170 }], wide:true, full:true },
+        { type:'line', title:'Altas por mes', sub:'May 2025 – Nov 2026 · total del período', data: [{ x:"May 25", y:48 }, { x:"Jun 25", y:124 }, { x:"Jul 25", y:207 }, { x:"Ago 25", y:232 }, { x:"Sep 25", y:182 }, { x:"Oct 25", y:120 }, { x:"Nov 25", y:64 }, { x:"Dic 25", y:388 }, { x:"Ene 26", y:220 }, { x:"Feb 26", y:160 }, { x:"Mar 26", y:289 }, { x:"Abr 26", y:183 }, { x:"May 26", y:220 }, { x:"Jun 26", y:216 }, { x:"Jul 26", y:223 }, { x:"Ago 26", y:228 }, { x:"Sep 26", y:149 }, { x:"Oct 26", y:170 }, { x:"Nov 26", y:137 }], wide:true, full:true },
         { type:'bar',  title:'Altas por gerencia — mes activo', sub:'Cantidad de altas · Febrero 2026', data: [{ x:"Facundo Aramburo", y:90 }, { x:"Federico Gómez", y:46 }, { x:"Gustavo Gómez", y:24 }], matchKind:'gerencia-mes' },
-        { type:'donut', title:'Distribución de altas por gerencia', sub:'Acumulado del período completo', center:"3.423", data: [{ label:"Facundo Aramburo", value:1575 }, { label:"Federico Gómez", value:1211 }, { label:"Gustavo Gómez", value:637 }], matchKind:'gerencia-total' },
+        { type:'donut', title:'Distribución de altas por gerencia', sub:'Acumulado del período completo', center:"3.560", data: [{ label:"Facundo Aramburo", value:1615 }, { label:"Federico Gómez", value:1244 }, { label:"Gustavo Gómez", value:701 }], matchKind:'gerencia-total' },
         { type:'hbar', title:'Top 5 zonales con más altas', sub:'', data: [], matchKind:'top5-zonales' },
         { type:'bar', title:'No presentes por gerencia — mes activo', sub:'Cantidad de no presentes · Febrero 2026', data: [{ x:"Facundo Aramburo", y:2 }, { x:"Federico Gómez", y:10 }, { x:"Gustavo Gómez", y:2 }], matchKind:'no-presentes-gerencia' },
       ],
     },
     mar26: {
       kpis: [
-        { label:'Altas acumuladas', value:"3.423" },
+        { label:'Altas acumuladas', value:"3.560" },
         { label:'Altas — mes activo', value:"289" },
         { label:'No presentes — mes activo', value:"11 (3.8%)" },
       ],
       charts: [
-        { type:'line', title:'Altas por mes', sub:'May 2025 – Oct 2026 · total del período', data: [{ x:"May 25", y:48 }, { x:"Jun 25", y:124 }, { x:"Jul 25", y:207 }, { x:"Ago 25", y:232 }, { x:"Sep 25", y:182 }, { x:"Oct 25", y:120 }, { x:"Nov 25", y:64 }, { x:"Dic 25", y:388 }, { x:"Ene 26", y:220 }, { x:"Feb 26", y:160 }, { x:"Mar 26", y:289 }, { x:"Abr 26", y:183 }, { x:"May 26", y:220 }, { x:"Jun 26", y:216 }, { x:"Jul 26", y:223 }, { x:"Ago 26", y:228 }, { x:"Sep 26", y:149 }, { x:"Oct 26", y:170 }], wide:true, full:true },
+        { type:'line', title:'Altas por mes', sub:'May 2025 – Nov 2026 · total del período', data: [{ x:"May 25", y:48 }, { x:"Jun 25", y:124 }, { x:"Jul 25", y:207 }, { x:"Ago 25", y:232 }, { x:"Sep 25", y:182 }, { x:"Oct 25", y:120 }, { x:"Nov 25", y:64 }, { x:"Dic 25", y:388 }, { x:"Ene 26", y:220 }, { x:"Feb 26", y:160 }, { x:"Mar 26", y:289 }, { x:"Abr 26", y:183 }, { x:"May 26", y:220 }, { x:"Jun 26", y:216 }, { x:"Jul 26", y:223 }, { x:"Ago 26", y:228 }, { x:"Sep 26", y:149 }, { x:"Oct 26", y:170 }, { x:"Nov 26", y:137 }], wide:true, full:true },
         { type:'bar',  title:'Altas por gerencia — mes activo', sub:'Cantidad de altas · Marzo 2026', data: [{ x:"Facundo Aramburo", y:106 }, { x:"Federico Gómez", y:99 }, { x:"Gustavo Gómez", y:84 }], matchKind:'gerencia-mes' },
-        { type:'donut', title:'Distribución de altas por gerencia', sub:'Acumulado del período completo', center:"3.423", data: [{ label:"Facundo Aramburo", value:1575 }, { label:"Federico Gómez", value:1211 }, { label:"Gustavo Gómez", value:637 }], matchKind:'gerencia-total' },
+        { type:'donut', title:'Distribución de altas por gerencia', sub:'Acumulado del período completo', center:"3.560", data: [{ label:"Facundo Aramburo", value:1615 }, { label:"Federico Gómez", value:1244 }, { label:"Gustavo Gómez", value:701 }], matchKind:'gerencia-total' },
         { type:'hbar', title:'Top 5 zonales con más altas', sub:'', data: [], matchKind:'top5-zonales' },
         { type:'bar', title:'No presentes por gerencia — mes activo', sub:'Cantidad de no presentes · Marzo 2026', data: [{ x:"Facundo Aramburo", y:4 }, { x:"Federico Gómez", y:4 }, { x:"Gustavo Gómez", y:3 }], matchKind:'no-presentes-gerencia' },
       ],
     },
     abr26: {
       kpis: [
-        { label:'Altas acumuladas', value:"3.423" },
+        { label:'Altas acumuladas', value:"3.560" },
         { label:'Altas — mes activo', value:"183" },
         { label:'No presentes — mes activo', value:"5 (2.7%)" },
       ],
       charts: [
-        { type:'line', title:'Altas por mes', sub:'May 2025 – Oct 2026 · total del período', data: [{ x:"May 25", y:48 }, { x:"Jun 25", y:124 }, { x:"Jul 25", y:207 }, { x:"Ago 25", y:232 }, { x:"Sep 25", y:182 }, { x:"Oct 25", y:120 }, { x:"Nov 25", y:64 }, { x:"Dic 25", y:388 }, { x:"Ene 26", y:220 }, { x:"Feb 26", y:160 }, { x:"Mar 26", y:289 }, { x:"Abr 26", y:183 }, { x:"May 26", y:220 }, { x:"Jun 26", y:216 }, { x:"Jul 26", y:223 }, { x:"Ago 26", y:228 }, { x:"Sep 26", y:149 }, { x:"Oct 26", y:170 }], wide:true, full:true },
+        { type:'line', title:'Altas por mes', sub:'May 2025 – Nov 2026 · total del período', data: [{ x:"May 25", y:48 }, { x:"Jun 25", y:124 }, { x:"Jul 25", y:207 }, { x:"Ago 25", y:232 }, { x:"Sep 25", y:182 }, { x:"Oct 25", y:120 }, { x:"Nov 25", y:64 }, { x:"Dic 25", y:388 }, { x:"Ene 26", y:220 }, { x:"Feb 26", y:160 }, { x:"Mar 26", y:289 }, { x:"Abr 26", y:183 }, { x:"May 26", y:220 }, { x:"Jun 26", y:216 }, { x:"Jul 26", y:223 }, { x:"Ago 26", y:228 }, { x:"Sep 26", y:149 }, { x:"Oct 26", y:170 }, { x:"Nov 26", y:137 }], wide:true, full:true },
         { type:'bar',  title:'Altas por gerencia — mes activo', sub:'Cantidad de altas · Abril 2026', data: [{ x:"Facundo Aramburo", y:77 }, { x:"Federico Gómez", y:64 }, { x:"Gustavo Gómez", y:42 }], matchKind:'gerencia-mes' },
-        { type:'donut', title:'Distribución de altas por gerencia', sub:'Acumulado del período completo', center:"3.423", data: [{ label:"Facundo Aramburo", value:1575 }, { label:"Federico Gómez", value:1211 }, { label:"Gustavo Gómez", value:637 }], matchKind:'gerencia-total' },
+        { type:'donut', title:'Distribución de altas por gerencia', sub:'Acumulado del período completo', center:"3.560", data: [{ label:"Facundo Aramburo", value:1615 }, { label:"Federico Gómez", value:1244 }, { label:"Gustavo Gómez", value:701 }], matchKind:'gerencia-total' },
         { type:'hbar', title:'Top 5 zonales con más altas', sub:'', data: [], matchKind:'top5-zonales' },
         { type:'bar', title:'No presentes por gerencia — mes activo', sub:'Cantidad de no presentes · Abril 2026', data: [{ x:"Facundo Aramburo", y:2 }, { x:"Federico Gómez", y:0 }, { x:"Gustavo Gómez", y:3 }], matchKind:'no-presentes-gerencia' },
       ],
     },
     may26: {
       kpis: [
-        { label:'Altas acumuladas', value:"3.423" },
+        { label:'Altas acumuladas', value:"3.560" },
         { label:'Altas — mes activo', value:"220" },
         { label:'No presentes — mes activo', value:"13 (5.9%)" },
       ],
       charts: [
-        { type:'line', title:'Altas por mes', sub:'May 2025 – Oct 2026 · total del período', data: [{ x:"May 25", y:48 }, { x:"Jun 25", y:124 }, { x:"Jul 25", y:207 }, { x:"Ago 25", y:232 }, { x:"Sep 25", y:182 }, { x:"Oct 25", y:120 }, { x:"Nov 25", y:64 }, { x:"Dic 25", y:388 }, { x:"Ene 26", y:220 }, { x:"Feb 26", y:160 }, { x:"Mar 26", y:289 }, { x:"Abr 26", y:183 }, { x:"May 26", y:220 }, { x:"Jun 26", y:216 }, { x:"Jul 26", y:223 }, { x:"Ago 26", y:228 }, { x:"Sep 26", y:149 }, { x:"Oct 26", y:170 }], wide:true, full:true },
+        { type:'line', title:'Altas por mes', sub:'May 2025 – Nov 2026 · total del período', data: [{ x:"May 25", y:48 }, { x:"Jun 25", y:124 }, { x:"Jul 25", y:207 }, { x:"Ago 25", y:232 }, { x:"Sep 25", y:182 }, { x:"Oct 25", y:120 }, { x:"Nov 25", y:64 }, { x:"Dic 25", y:388 }, { x:"Ene 26", y:220 }, { x:"Feb 26", y:160 }, { x:"Mar 26", y:289 }, { x:"Abr 26", y:183 }, { x:"May 26", y:220 }, { x:"Jun 26", y:216 }, { x:"Jul 26", y:223 }, { x:"Ago 26", y:228 }, { x:"Sep 26", y:149 }, { x:"Oct 26", y:170 }, { x:"Nov 26", y:137 }], wide:true, full:true },
         { type:'bar',  title:'Altas por gerencia — mes activo', sub:'Cantidad de altas · Mayo 2026', data: [{ x:"Facundo Aramburo", y:109 }, { x:"Federico Gómez", y:74 }, { x:"Gustavo Gómez", y:37 }], matchKind:'gerencia-mes' },
-        { type:'donut', title:'Distribución de altas por gerencia', sub:'Acumulado del período completo', center:"3.423", data: [{ label:"Facundo Aramburo", value:1575 }, { label:"Federico Gómez", value:1211 }, { label:"Gustavo Gómez", value:637 }], matchKind:'gerencia-total' },
+        { type:'donut', title:'Distribución de altas por gerencia', sub:'Acumulado del período completo', center:"3.560", data: [{ label:"Facundo Aramburo", value:1615 }, { label:"Federico Gómez", value:1244 }, { label:"Gustavo Gómez", value:701 }], matchKind:'gerencia-total' },
         { type:'hbar', title:'Top 5 zonales con más altas', sub:'', data: [], matchKind:'top5-zonales' },
         { type:'bar', title:'No presentes por gerencia — mes activo', sub:'Cantidad de no presentes · Mayo 2026', data: [{ x:"Facundo Aramburo", y:6 }, { x:"Federico Gómez", y:6 }, { x:"Gustavo Gómez", y:1 }], matchKind:'no-presentes-gerencia' },
       ],
     },
     jun26: {
       kpis: [
-        { label:'Altas acumuladas', value:"3.423" },
+        { label:'Altas acumuladas', value:"3.560" },
         { label:'Altas — mes activo', value:"216" },
         { label:'No presentes — mes activo', value:"7 (3.2%)" },
       ],
       charts: [
-        { type:'line', title:'Altas por mes', sub:'May 2025 – Oct 2026 · total del período', data: [{ x:"May 25", y:48 }, { x:"Jun 25", y:124 }, { x:"Jul 25", y:207 }, { x:"Ago 25", y:232 }, { x:"Sep 25", y:182 }, { x:"Oct 25", y:120 }, { x:"Nov 25", y:64 }, { x:"Dic 25", y:388 }, { x:"Ene 26", y:220 }, { x:"Feb 26", y:160 }, { x:"Mar 26", y:289 }, { x:"Abr 26", y:183 }, { x:"May 26", y:220 }, { x:"Jun 26", y:216 }, { x:"Jul 26", y:223 }, { x:"Ago 26", y:228 }, { x:"Sep 26", y:149 }, { x:"Oct 26", y:170 }], wide:true, full:true },
+        { type:'line', title:'Altas por mes', sub:'May 2025 – Nov 2026 · total del período', data: [{ x:"May 25", y:48 }, { x:"Jun 25", y:124 }, { x:"Jul 25", y:207 }, { x:"Ago 25", y:232 }, { x:"Sep 25", y:182 }, { x:"Oct 25", y:120 }, { x:"Nov 25", y:64 }, { x:"Dic 25", y:388 }, { x:"Ene 26", y:220 }, { x:"Feb 26", y:160 }, { x:"Mar 26", y:289 }, { x:"Abr 26", y:183 }, { x:"May 26", y:220 }, { x:"Jun 26", y:216 }, { x:"Jul 26", y:223 }, { x:"Ago 26", y:228 }, { x:"Sep 26", y:149 }, { x:"Oct 26", y:170 }, { x:"Nov 26", y:137 }], wide:true, full:true },
         { type:'bar',  title:'Altas por gerencia — mes activo', sub:'Cantidad de altas · Junio 2026', data: [{ x:"Facundo Aramburo", y:63 }, { x:"Federico Gómez", y:93 }, { x:"Gustavo Gómez", y:60 }], matchKind:'gerencia-mes' },
-        { type:'donut', title:'Distribución de altas por gerencia', sub:'Acumulado del período completo', center:"3.423", data: [{ label:"Facundo Aramburo", value:1575 }, { label:"Federico Gómez", value:1211 }, { label:"Gustavo Gómez", value:637 }], matchKind:'gerencia-total' },
+        { type:'donut', title:'Distribución de altas por gerencia', sub:'Acumulado del período completo', center:"3.560", data: [{ label:"Facundo Aramburo", value:1615 }, { label:"Federico Gómez", value:1244 }, { label:"Gustavo Gómez", value:701 }], matchKind:'gerencia-total' },
         { type:'hbar', title:'Top 5 zonales con más altas', sub:'', data: [], matchKind:'top5-zonales' },
         { type:'bar', title:'No presentes por gerencia — mes activo', sub:'Cantidad de no presentes · Junio 2026', data: [{ x:"Facundo Aramburo", y:3 }, { x:"Federico Gómez", y:3 }, { x:"Gustavo Gómez", y:1 }], matchKind:'no-presentes-gerencia' },
       ],
     },
     jul26: {
       kpis: [
-        { label:'Altas acumuladas', value:"3.423" },
+        { label:'Altas acumuladas', value:"3.560" },
         { label:'Altas — mes activo', value:"223" },
         { label:'No presentes — mes activo', value:"5 (2.2%)" },
       ],
       charts: [
-        { type:'line', title:'Altas por mes', sub:'May 2025 – Oct 2026 · total del período', data: [{ x:"May 25", y:48 }, { x:"Jun 25", y:124 }, { x:"Jul 25", y:207 }, { x:"Ago 25", y:232 }, { x:"Sep 25", y:182 }, { x:"Oct 25", y:120 }, { x:"Nov 25", y:64 }, { x:"Dic 25", y:388 }, { x:"Ene 26", y:220 }, { x:"Feb 26", y:160 }, { x:"Mar 26", y:289 }, { x:"Abr 26", y:183 }, { x:"May 26", y:220 }, { x:"Jun 26", y:216 }, { x:"Jul 26", y:223 }, { x:"Ago 26", y:228 }, { x:"Sep 26", y:149 }, { x:"Oct 26", y:170 }], wide:true, full:true },
+        { type:'line', title:'Altas por mes', sub:'May 2025 – Nov 2026 · total del período', data: [{ x:"May 25", y:48 }, { x:"Jun 25", y:124 }, { x:"Jul 25", y:207 }, { x:"Ago 25", y:232 }, { x:"Sep 25", y:182 }, { x:"Oct 25", y:120 }, { x:"Nov 25", y:64 }, { x:"Dic 25", y:388 }, { x:"Ene 26", y:220 }, { x:"Feb 26", y:160 }, { x:"Mar 26", y:289 }, { x:"Abr 26", y:183 }, { x:"May 26", y:220 }, { x:"Jun 26", y:216 }, { x:"Jul 26", y:223 }, { x:"Ago 26", y:228 }, { x:"Sep 26", y:149 }, { x:"Oct 26", y:170 }, { x:"Nov 26", y:137 }], wide:true, full:true },
         { type:'bar',  title:'Altas por gerencia — mes activo', sub:'Cantidad de altas · Julio 2026', data: [{ x:"Facundo Aramburo", y:54 }, { x:"Federico Gómez", y:66 }, { x:"Gustavo Gómez", y:103 }], matchKind:'gerencia-mes' },
-        { type:'donut', title:'Distribución de altas por gerencia', sub:'Acumulado del período completo', center:"3.423", data: [{ label:"Facundo Aramburo", value:1575 }, { label:"Federico Gómez", value:1211 }, { label:"Gustavo Gómez", value:637 }], matchKind:'gerencia-total' },
+        { type:'donut', title:'Distribución de altas por gerencia', sub:'Acumulado del período completo', center:"3.560", data: [{ label:"Facundo Aramburo", value:1615 }, { label:"Federico Gómez", value:1244 }, { label:"Gustavo Gómez", value:701 }], matchKind:'gerencia-total' },
         { type:'hbar', title:'Top 5 zonales con más altas', sub:'', data: [], matchKind:'top5-zonales' },
         { type:'bar', title:'No presentes por gerencia — mes activo', sub:'Cantidad de no presentes · Julio 2026', data: [{ x:"Facundo Aramburo", y:1 }, { x:"Federico Gómez", y:1 }, { x:"Gustavo Gómez", y:3 }], matchKind:'no-presentes-gerencia' },
       ],
     },
     ago26: {
       kpis: [
-        { label:'Altas acumuladas', value:"3.423" },
+        { label:'Altas acumuladas', value:"3.560" },
         { label:'Altas — mes activo', value:"228" },
         { label:'No presentes — mes activo', value:"6 (2.6%)" },
       ],
       charts: [
-        { type:'line', title:'Altas por mes', sub:'May 2025 – Oct 2026 · total del período', data: [{ x:"May 25", y:48 }, { x:"Jun 25", y:124 }, { x:"Jul 25", y:207 }, { x:"Ago 25", y:232 }, { x:"Sep 25", y:182 }, { x:"Oct 25", y:120 }, { x:"Nov 25", y:64 }, { x:"Dic 25", y:388 }, { x:"Ene 26", y:220 }, { x:"Feb 26", y:160 }, { x:"Mar 26", y:289 }, { x:"Abr 26", y:183 }, { x:"May 26", y:220 }, { x:"Jun 26", y:216 }, { x:"Jul 26", y:223 }, { x:"Ago 26", y:228 }, { x:"Sep 26", y:149 }, { x:"Oct 26", y:170 }], wide:true, full:true },
+        { type:'line', title:'Altas por mes', sub:'May 2025 – Nov 2026 · total del período', data: [{ x:"May 25", y:48 }, { x:"Jun 25", y:124 }, { x:"Jul 25", y:207 }, { x:"Ago 25", y:232 }, { x:"Sep 25", y:182 }, { x:"Oct 25", y:120 }, { x:"Nov 25", y:64 }, { x:"Dic 25", y:388 }, { x:"Ene 26", y:220 }, { x:"Feb 26", y:160 }, { x:"Mar 26", y:289 }, { x:"Abr 26", y:183 }, { x:"May 26", y:220 }, { x:"Jun 26", y:216 }, { x:"Jul 26", y:223 }, { x:"Ago 26", y:228 }, { x:"Sep 26", y:149 }, { x:"Oct 26", y:170 }, { x:"Nov 26", y:137 }], wide:true, full:true },
         { type:'bar',  title:'Altas por gerencia — mes activo', sub:'Cantidad de altas · Agosto 2026', data: [{ x:"Facundo Aramburo", y:103 }, { x:"Federico Gómez", y:70 }, { x:"Gustavo Gómez", y:55 }], matchKind:'gerencia-mes' },
-        { type:'donut', title:'Distribución de altas por gerencia', sub:'Acumulado del período completo', center:"3.423", data: [{ label:"Facundo Aramburo", value:1575 }, { label:"Federico Gómez", value:1211 }, { label:"Gustavo Gómez", value:637 }], matchKind:'gerencia-total' },
+        { type:'donut', title:'Distribución de altas por gerencia', sub:'Acumulado del período completo', center:"3.560", data: [{ label:"Facundo Aramburo", value:1615 }, { label:"Federico Gómez", value:1244 }, { label:"Gustavo Gómez", value:701 }], matchKind:'gerencia-total' },
         { type:'hbar', title:'Top 5 zonales con más altas', sub:'', data: [], matchKind:'top5-zonales' },
         { type:'bar', title:'No presentes por gerencia — mes activo', sub:'Cantidad de no presentes · Agosto 2026', data: [{ x:"Facundo Aramburo", y:5 }, { x:"Federico Gómez", y:1 }, { x:"Gustavo Gómez", y:0 }], matchKind:'no-presentes-gerencia' },
       ],
     },
     sep26: {
       kpis: [
-        { label:'Altas acumuladas', value:"3.423" },
+        { label:'Altas acumuladas', value:"3.560" },
         { label:'Altas — mes activo', value:"149" },
         { label:'No presentes — mes activo', value:"6 (4.0%)" },
       ],
       charts: [
-        { type:'line', title:'Altas por mes', sub:'May 2025 – Oct 2026 · total del período', data: [{ x:"May 25", y:48 }, { x:"Jun 25", y:124 }, { x:"Jul 25", y:207 }, { x:"Ago 25", y:232 }, { x:"Sep 25", y:182 }, { x:"Oct 25", y:120 }, { x:"Nov 25", y:64 }, { x:"Dic 25", y:388 }, { x:"Ene 26", y:220 }, { x:"Feb 26", y:160 }, { x:"Mar 26", y:289 }, { x:"Abr 26", y:183 }, { x:"May 26", y:220 }, { x:"Jun 26", y:216 }, { x:"Jul 26", y:223 }, { x:"Ago 26", y:228 }, { x:"Sep 26", y:149 }, { x:"Oct 26", y:170 }], wide:true, full:true },
+        { type:'line', title:'Altas por mes', sub:'May 2025 – Nov 2026 · total del período', data: [{ x:"May 25", y:48 }, { x:"Jun 25", y:124 }, { x:"Jul 25", y:207 }, { x:"Ago 25", y:232 }, { x:"Sep 25", y:182 }, { x:"Oct 25", y:120 }, { x:"Nov 25", y:64 }, { x:"Dic 25", y:388 }, { x:"Ene 26", y:220 }, { x:"Feb 26", y:160 }, { x:"Mar 26", y:289 }, { x:"Abr 26", y:183 }, { x:"May 26", y:220 }, { x:"Jun 26", y:216 }, { x:"Jul 26", y:223 }, { x:"Ago 26", y:228 }, { x:"Sep 26", y:149 }, { x:"Oct 26", y:170 }, { x:"Nov 26", y:137 }], wide:true, full:true },
         { type:'bar',  title:'Altas por gerencia — mes activo', sub:'Cantidad de altas · Septiembre 2026', data: [{ x:"Facundo Aramburo", y:34 }, { x:"Federico Gómez", y:59 }, { x:"Gustavo Gómez", y:56 }], matchKind:'gerencia-mes' },
-        { type:'donut', title:'Distribución de altas por gerencia', sub:'Acumulado del período completo', center:"3.423", data: [{ label:"Facundo Aramburo", value:1575 }, { label:"Federico Gómez", value:1211 }, { label:"Gustavo Gómez", value:637 }], matchKind:'gerencia-total' },
+        { type:'donut', title:'Distribución de altas por gerencia', sub:'Acumulado del período completo', center:"3.560", data: [{ label:"Facundo Aramburo", value:1615 }, { label:"Federico Gómez", value:1244 }, { label:"Gustavo Gómez", value:701 }], matchKind:'gerencia-total' },
         { type:'hbar', title:'Top 5 zonales con más altas', sub:'', data: [], matchKind:'top5-zonales' },
         { type:'bar', title:'No presentes por gerencia — mes activo', sub:'Cantidad de no presentes · Septiembre 2026', data: [{ x:"Facundo Aramburo", y:3 }, { x:"Federico Gómez", y:2 }, { x:"Gustavo Gómez", y:1 }], matchKind:'no-presentes-gerencia' },
       ],
     },
     oct26: {
       kpis: [
-        { label:'Altas acumuladas', value:"3.423" },
+        { label:'Altas acumuladas', value:"3.560" },
         { label:'Altas — mes activo', value:"170" },
         { label:'No presentes — mes activo', value:"27 (15.9%)" },
       ],
       charts: [
-        { type:'line', title:'Altas por mes', sub:'May 2025 – Oct 2026 · total del período', data: [{ x:"May 25", y:48 }, { x:"Jun 25", y:124 }, { x:"Jul 25", y:207 }, { x:"Ago 25", y:232 }, { x:"Sep 25", y:182 }, { x:"Oct 25", y:120 }, { x:"Nov 25", y:64 }, { x:"Dic 25", y:388 }, { x:"Ene 26", y:220 }, { x:"Feb 26", y:160 }, { x:"Mar 26", y:289 }, { x:"Abr 26", y:183 }, { x:"May 26", y:220 }, { x:"Jun 26", y:216 }, { x:"Jul 26", y:223 }, { x:"Ago 26", y:228 }, { x:"Sep 26", y:149 }, { x:"Oct 26", y:170 }], wide:true, full:true },
+        { type:'line', title:'Altas por mes', sub:'May 2025 – Nov 2026 · total del período', data: [{ x:"May 25", y:48 }, { x:"Jun 25", y:124 }, { x:"Jul 25", y:207 }, { x:"Ago 25", y:232 }, { x:"Sep 25", y:182 }, { x:"Oct 25", y:120 }, { x:"Nov 25", y:64 }, { x:"Dic 25", y:388 }, { x:"Ene 26", y:220 }, { x:"Feb 26", y:160 }, { x:"Mar 26", y:289 }, { x:"Abr 26", y:183 }, { x:"May 26", y:220 }, { x:"Jun 26", y:216 }, { x:"Jul 26", y:223 }, { x:"Ago 26", y:228 }, { x:"Sep 26", y:149 }, { x:"Oct 26", y:170 }, { x:"Nov 26", y:137 }], wide:true, full:true },
         { type:'bar',  title:'Altas por gerencia — mes activo', sub:'Cantidad de altas · Octubre 2026', data: [{ x:"Facundo Aramburo", y:43 }, { x:"Federico Gómez", y:56 }, { x:"Gustavo Gómez", y:71 }], matchKind:'gerencia-mes' },
-        { type:'donut', title:'Distribución de altas por gerencia', sub:'Acumulado del período completo', center:"3.423", data: [{ label:"Facundo Aramburo", value:1575 }, { label:"Federico Gómez", value:1211 }, { label:"Gustavo Gómez", value:637 }], matchKind:'gerencia-total' },
+        { type:'donut', title:'Distribución de altas por gerencia', sub:'Acumulado del período completo', center:"3.560", data: [{ label:"Facundo Aramburo", value:1615 }, { label:"Federico Gómez", value:1244 }, { label:"Gustavo Gómez", value:701 }], matchKind:'gerencia-total' },
         { type:'hbar', title:'Top 5 zonales con más altas', sub:'', data: [], matchKind:'top5-zonales' },
         { type:'bar', title:'No presentes por gerencia — mes activo', sub:'Cantidad de no presentes · Octubre 2026', data: [{ x:"Facundo Aramburo", y:7 }, { x:"Federico Gómez", y:7 }, { x:"Gustavo Gómez", y:13 }], matchKind:'no-presentes-gerencia' },
       ],
+    },
+    nov26: {
+      kpis: [
+        { label:'Altas acumuladas', value:"3.560" },
+        { label:'Altas — mes activo', value:"137" },
+        { label:'No presentes — mes activo', value:'S/D', delta:{ dir:'neutral', text:'Sin listado nominal de Nov 2026' } },
+      ],
+      charts: [
+        { type:'line', title:'Altas por mes', sub:'May 2025 – Nov 2026 · total del período', data: [{ x:"May 25", y:48 }, { x:"Jun 25", y:124 }, { x:"Jul 25", y:207 }, { x:"Ago 25", y:232 }, { x:"Sep 25", y:182 }, { x:"Oct 25", y:120 }, { x:"Nov 25", y:64 }, { x:"Dic 25", y:388 }, { x:"Ene 26", y:220 }, { x:"Feb 26", y:160 }, { x:"Mar 26", y:289 }, { x:"Abr 26", y:183 }, { x:"May 26", y:220 }, { x:"Jun 26", y:216 }, { x:"Jul 26", y:223 }, { x:"Ago 26", y:228 }, { x:"Sep 26", y:149 }, { x:"Oct 26", y:170 }, { x:"Nov 26", y:137 }], wide:true, full:true },
+        { type:'bar',  title:'Altas por gerencia — mes activo', sub:'Cantidad de altas · Noviembre 2026 (tabla de rotación)', data: [{ x:"Facundo Aramburo", y:40 }, { x:"Federico Gómez", y:33 }, { x:"Gustavo Gómez", y:64 }], matchKind:'gerencia-mes' },
+        { type:'donut', title:'Distribución de altas por gerencia', sub:'Acumulado del período completo', center:"3.560", data: [{ label:"Facundo Aramburo", value:1615 }, { label:"Federico Gómez", value:1244 }, { label:"Gustavo Gómez", value:701 }], matchKind:'gerencia-total' },
+        { type:'hbar', title:'Top 5 zonales con más altas', sub:'', data: [], matchKind:'top5-zonales' },
+              ],
     },
   },
   staff: {
