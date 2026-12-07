@@ -838,7 +838,7 @@ function RotacionPanel({ sector, monthIdx, matchLabel, selectedName, onSelect })
 
 // ============ Panel "ROTACIÓN ANUAL": rotación mes a mes de cada gerencia + total ============
 // Una línea por regional (si cambió de persona, sigue la misma línea y color); el total punteado.
-function RotacionAnualPanel({ sector, monthIdx, matchLabel, onSelect }) {
+function RotacionAnualPanel({ sector, monthIdx, matchLabel, onSelect, onSelectAll }) {
   const list = window.GERENCIAS[sector.id] || [];
   const meses = window.MONTHS.filter((m, i) => i <= monthIdx && window.ROTACION?.[sector.id]?.[m.key]);
   if (meses.length < 2) return null;
@@ -852,7 +852,7 @@ function RotacionAnualPanel({ sector, monthIdx, matchLabel, onSelect }) {
     ser.values[i] = { v: rotacionStats([r], null).rot, who: r.x };
   }));
   const regs = [...byId.values()].map(x => ({ ...x, label: x.last, short: nombreCorto(x.last), color: colorGerencia(sector.id, x.last) }));
-  const total = { id: 'total', isTotal: true, label: `Total ${sector.name}`, short: 'Total', color: null,
+  const total = { id: 'total', isTotal: true, label: `Total ${sector.name}`, short: 'Total marca', color: null,
     values: meses.map(m => ({ v: rotacionStats(window.ROTACION[sector.id][m.key], null).rot, who: `Total ${sector.name}` })) };
   const active = regs.find(x => x.labels.has(matchLabel));
   const xLabels = meses.map(mesShortXY);
@@ -875,13 +875,14 @@ function RotacionAnualPanel({ sector, monthIdx, matchLabel, onSelect }) {
       <window.RotacionLines series={[...regs, total]} xLabels={xLabels} activeId={active?.id} fmtPct={fmtPct}
         onSelect={ser => onSelect(ser.last)} />
       <div className="rotan-legend">
+        <button type="button" className={'rotan-chip' + (!active ? ' is-active' : '')} onClick={onSelectAll}>Todos los regionales</button>
         {regs.map(r => (
           <button key={r.id} type="button" className={'rotan-chip' + (active?.id === r.id ? ' is-active' : '')}
             onClick={() => onSelect(r.last)}>
             <span className="rotan-dot" style={{ background: r.color }} />{r.labels.size > 1 ? [...r.labels].map(nombreCorto).join(' → ') : r.short}
           </button>
         ))}
-        <span className="rotan-chip is-total"><span className="rotan-dash" />Total</span>
+        <span className="rotan-chip is-total"><span className="rotan-dash" />Total {sector.name} (todas las regionales)</span>
       </div>
       <div className="rotan-table-wrap">
         <table className="rotan-table">
@@ -899,12 +900,12 @@ function RotacionAnualPanel({ sector, monthIdx, matchLabel, onSelect }) {
               </tr>
             ))}
             <tr className="is-total">
-              <td>Total</td>{total.values.map((p, i) => <td key={i}>{fmtPct(p.v).replace('%', '')}</td>)}<td><strong>{fmtPct(prom).replace('%', '')}</strong></td>
+              <td>Total {sector.name}</td>{total.values.map((p, i) => <td key={i}>{fmtPct(p.v).replace('%', '')}</td>)}<td><strong>{fmtPct(prom).replace('%', '')}</strong></td>
             </tr>
           </tbody>
         </table>
       </div>
-      <div className="viz-legend-note">Rotación mensual en % · rojo: subió vs. mes anterior · verde: bajó · tocá una gerencia para resaltarla</div>
+      <div className="viz-legend-note">Rotación mensual en % · línea punteada: total de la marca, suma de todas las regionales · rojo: subió vs. mes anterior · verde: bajó · tocá una gerencia para resaltarla</div>
     </div>
   );
 }
@@ -1150,7 +1151,7 @@ function SectorView({ sector, monthIdx, onMonthChange }) {
     ) },
     !isComparing && hasRotAnual && { key: 'rotan', label: 'Rotación anual', render: () => (
       <div className="chart-grid one">
-        <RotacionAnualPanel sector={sector} monthIdx={effectiveMonthIdx} matchLabel={matchLabel} onSelect={selectByLabel} />
+        <RotacionAnualPanel sector={sector} monthIdx={effectiveMonthIdx} matchLabel={matchLabel} onSelect={selectByLabel} onSelectAll={() => elegirGerencia('total')} />
       </div>
     ) },
     otrosCharts.length > 0 && { key: 'otros', label: 'Otros gráficos', render: () => <div className="chart-grid">{otrosCharts.map(renderChartCard)}</div> },
