@@ -836,6 +836,79 @@ function RotacionPanel({ sector, monthIdx, matchLabel, selectedName, onSelect })
   );
 }
 
+// ============ Panel "ROTACIÓN ANUAL": rotación mes a mes de cada gerencia + total ============
+// Una línea por regional (si cambió de persona, sigue la misma línea y color); el total punteado.
+function RotacionAnualPanel({ sector, monthIdx, matchLabel, onSelect }) {
+  const list = window.GERENCIAS[sector.id] || [];
+  const meses = window.MONTHS.filter((m, i) => i <= monthIdx && window.ROTACION?.[sector.id]?.[m.key]);
+  if (meses.length < 2) return null;
+  const regionalDe = label => { const g = list.find(x => x.matchLabel === label); return g ? raizRegional(list, g).key : label; };
+  const byId = new Map();
+  meses.forEach((m, i) => (window.ROTACION[sector.id][m.key] || []).forEach(r => {
+    const id = regionalDe(r.x);
+    if (!byId.has(id)) byId.set(id, { id, labels: new Set(), values: Array(meses.length).fill(null) });
+    const ser = byId.get(id);
+    ser.labels.add(r.x); ser.last = r.x;
+    ser.values[i] = { v: rotacionStats([r], null).rot, who: r.x };
+  }));
+  const regs = [...byId.values()].map(x => ({ ...x, label: x.last, short: nombreCorto(x.last), color: colorGerencia(sector.id, x.last) }));
+  const total = { id: 'total', isTotal: true, label: `Total ${sector.name}`, short: 'Total', color: null,
+    values: meses.map(m => ({ v: rotacionStats(window.ROTACION[sector.id][m.key], null).rot, who: `Total ${sector.name}` })) };
+  const active = regs.find(x => x.labels.has(matchLabel));
+  const xLabels = meses.map(mesShortXY);
+  const ult = total.values[total.values.length - 1].v;
+  const prom = total.values.reduce((a, p) => a + p.v, 0) / total.values.length;
+  const pico = total.values.reduce((b, p, i) => (p.v > total.values[b].v ? i : b), 0);
+  // Tabla: rotación de cada regional por mes + promedio del período.
+  const promDe = ser => { const v = ser.values.filter(Boolean).map(p => p.v); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; };
+  const filas = [...regs].sort((a, b) => (promDe(b) ?? 0) - (promDe(a) ?? 0));
+
+  return (
+    <div className="chart-card chart-card--wide viz-panel">
+      <div className="viz-title">Rotación · {meses.length} meses</div>
+      <div className="viz-panel-sub">{mesLabelFor(meses[0])} – {mesLabelFor(meses[meses.length - 1])} · {sector.name} por gerencia</div>
+      <div className="rotan-kpis">
+        <div><span>Último mes</span><strong>{fmtPct(ult)}</strong></div>
+        <div><span>Promedio del período</span><strong>{fmtPct(prom)}</strong></div>
+        <div><span>Pico</span><strong>{fmtPct(total.values[pico].v)}</strong><em>{xLabels[pico]}</em></div>
+      </div>
+      <window.RotacionLines series={[...regs, total]} xLabels={xLabels} activeId={active?.id} fmtPct={fmtPct}
+        onSelect={ser => onSelect(ser.last)} />
+      <div className="rotan-legend">
+        {regs.map(r => (
+          <button key={r.id} type="button" className={'rotan-chip' + (active?.id === r.id ? ' is-active' : '')}
+            onClick={() => onSelect(r.last)}>
+            <span className="rotan-dot" style={{ background: r.color }} />{r.labels.size > 1 ? [...r.labels].map(nombreCorto).join(' → ') : r.short}
+          </button>
+        ))}
+        <span className="rotan-chip is-total"><span className="rotan-dash" />Total</span>
+      </div>
+      <div className="rotan-table-wrap">
+        <table className="rotan-table">
+          <thead><tr><th>Gerencia</th>{xLabels.map(l => <th key={l}>{l}</th>)}<th>Prom.</th></tr></thead>
+          <tbody>
+            {filas.map(r => (
+              <tr key={r.id} className={active?.id === r.id ? 'is-active' : ''} onClick={() => onSelect(r.last)}>
+                <td><span className="rotan-dot" style={{ background: r.color }} />{r.short}</td>
+                {r.values.map((p, i) => {
+                  const prev = i > 0 ? r.values[i - 1] : null;
+                  const cls = p && prev ? (Math.round(p.v * 100) > Math.round(prev.v * 100) ? 'up' : Math.round(p.v * 100) < Math.round(prev.v * 100) ? 'down' : '') : '';
+                  return <td key={i} className={cls} title={p ? p.who : ''}>{p ? fmtPct(p.v).replace('%', '') : '—'}</td>;
+                })}
+                <td><strong>{fmtPct(promDe(r)).replace('%', '')}</strong></td>
+              </tr>
+            ))}
+            <tr className="is-total">
+              <td>Total</td>{total.values.map((p, i) => <td key={i}>{fmtPct(p.v).replace('%', '')}</td>)}<td><strong>{fmtPct(prom).replace('%', '')}</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div className="viz-legend-note">Rotación mensual en % · rojo: subió vs. mes anterior · verde: bajó · tocá una gerencia para resaltarla</div>
+    </div>
+  );
+}
+
 // ============ Sector detail view ============
 function SectorView({ sector, monthIdx, onMonthChange }) {
   const accent = window.ACCENTS[sector.accent] || window.ACCENTS.blue;
@@ -1055,6 +1128,7 @@ function SectorView({ sector, monthIdx, onMonthChange }) {
   const hasTop5 = visibleCharts.some(c => c.matchKind === 'top5-zonales');
   const hasYtd = window.MONTHS.some((m, i) => i <= effectiveMonthIdx && m.year === activeMonth.year && sectorData[m.key]);
   const hasRot = !!window.ROTACION?.[sector.id]?.[activeMonth.key];
+  const hasRotAnual = window.MONTHS.filter((m, i) => i <= effectiveMonthIdx && window.ROTACION?.[sector.id]?.[m.key]).length >= 2;
   const slides = [
     lineCharts.length > 0 && { key: 'altas', label: 'Altas por mes', render: () => <div className="chart-grid one">{lineCharts.map(renderChartCard)}</div> },
     !isComparing && hasYtd && { key: 'ytd', label: `${sector.name.split(' ')[0]} · YTD`, render: () => (
@@ -1072,6 +1146,11 @@ function SectorView({ sector, monthIdx, onMonthChange }) {
     !isComparing && hasRot && { key: 'rot', label: 'Rotación', render: () => (
       <div className="chart-grid one">
         <RotacionPanel sector={sector} monthIdx={effectiveMonthIdx} matchLabel={matchLabel} selectedName={selectedGerencia.name} onSelect={selectByLabel} />
+      </div>
+    ) },
+    !isComparing && hasRotAnual && { key: 'rotan', label: 'Rotación anual', render: () => (
+      <div className="chart-grid one">
+        <RotacionAnualPanel sector={sector} monthIdx={effectiveMonthIdx} matchLabel={matchLabel} onSelect={selectByLabel} />
       </div>
     ) },
     otrosCharts.length > 0 && { key: 'otros', label: 'Otros gráficos', render: () => <div className="chart-grid">{otrosCharts.map(renderChartCard)}</div> },

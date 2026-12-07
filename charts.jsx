@@ -698,6 +698,93 @@ function RotacionBars({ rows, activeLabel, onSelect, mesLabel, prevLabel, fmtPct
   );
 }
 
+// ============ Rotación mes a mes por gerencia (líneas) ============
+// series: [{ id, label, color, values: [{ v, who } | null], isTotal }] · xLabels: etiquetas de mes.
+// activeId resalta una serie (el resto se atenúa); la serie total va punteada y más gruesa.
+function RotacionLines({ series, xLabels, activeId, onSelect, fmtPct }) {
+  const t = chartTheme();
+  const { wrapRef, tip, showAt, hide } = useChartTip();
+  const [hi, setHi] = React.useState(null);
+  const n = xLabels.length;
+  const W = Math.max(760, n * 120), H = 300;
+  const padL = 44, padR = 96, padT = 18, padB = 30;
+  const innerW = W - padL - padR, innerH = H - padT - padB;
+  const all = series.flatMap(s => s.values.filter(Boolean).map(p => p.v));
+  const yMax = Math.max(4, Math.ceil((Math.max(...all, 0) * 1.12) / 2) * 2);
+  const xStep = n > 1 ? innerW / (n - 1) : 0;
+  const X = i => padL + (n > 1 ? i * xStep : innerW / 2);
+  const Y = v => padT + (1 - v / yMax) * innerH;
+  const tickStep = yMax <= 10 ? 2 : yMax <= 20 ? 4 : 5;
+  const yTicks = []; for (let v = 0; v <= yMax; v += tickStep) yTicks.push(v);
+  const bg = t.tooltipBg === '#0A0E17' ? '#121722' : 'white';
+  series = series.map(s => ({ ...s, color: s.color || t.ink }));
+  const pathOf = s => {
+    let d = '', pen = false;
+    s.values.forEach((p, i) => { if (!p) { pen = false; return; } d += `${pen ? 'L' : 'M'}${X(i)},${Y(p.v)} `; pen = true; });
+    return d.trim();
+  };
+  // Etiquetas al final de cada línea, separadas para que no se pisen.
+  const ends = series.map(s => {
+    const i = s.values.map(Boolean).lastIndexOf(true);
+    return i < 0 ? null : { id: s.id, y: Y(s.values[i].v), x: X(i), s };
+  }).filter(Boolean).sort((a, b) => a.y - b.y);
+  for (let k = 1; k < ends.length; k++) if (ends[k].y - ends[k - 1].y < 14) ends[k].y = ends[k - 1].y + 14;
+
+  function onMove(e) {
+    const svg = e.currentTarget.ownerSVGElement;
+    const r = svg.getBoundingClientRect();
+    const scale = r.width / W;
+    const vx = (e.clientX - r.left) / scale;
+    const i = n > 1 ? Math.max(0, Math.min(n - 1, Math.round((vx - padL) / xStep))) : 0;
+    setHi(i);
+    const rows = series.filter(s => s.values[i]).sort((a, b) => b.values[i].v - a.values[i].v)
+      .map(s => ({ value: fmtPct(s.values[i].v), label: s.isTotal ? s.label : s.values[i].who, color: s.color }));
+    const wr = wrapRef.current.getBoundingClientRect();
+    showAt(r.left - wr.left + X(i) * scale, r.top - wr.top + padT * scale + 20, { title: xLabels[i], rows });
+  }
+  function onLeave() { setHi(null); hide(); }
+
+  return (
+    <div className="viz-wrap" ref={wrapRef}>
+      <svg key={dataKey(series)} viewBox={`0 0 ${W} ${H}`} width="100%" style={{ display: 'block', maxHeight: 380 }}>
+        {yTicks.map(v => (
+          <g key={v}>
+            <line x1={padL} x2={W - padR} y1={Y(v)} y2={Y(v)} stroke={t.grid} />
+            <text x={padL - 8} y={Y(v) + 4} fontSize="10" textAnchor="end" fill={t.axis}>{v}%</text>
+          </g>
+        ))}
+        {hi != null && <line x1={X(hi)} x2={X(hi)} y1={padT} y2={padT + innerH} stroke={t.axis} strokeDasharray="3 3" />}
+        {series.map((s, si) => {
+          const dim = activeId != null && activeId !== s.id && !s.isTotal;
+          return (
+            <g key={s.id} style={{ opacity: dim ? 0.22 : 1, transition: 'opacity 200ms ease', cursor: onSelect && !s.isTotal ? 'pointer' : 'default' }}
+              onClick={() => onSelect && !s.isTotal && onSelect(s)}>
+              <path d={pathOf(s)} fill="none" stroke={s.color} strokeWidth={s.isTotal ? 3 : (activeId === s.id ? 3.2 : 2.2)}
+                strokeDasharray={s.isTotal ? '6 5' : ''} strokeLinejoin="round" strokeLinecap="round" pathLength="1" className="viz-draw"
+                style={{ animationDelay: `${si * 80}ms` }} />
+              {s.values.map((p, i) => p && (
+                <circle key={i} cx={X(i)} cy={Y(p.v)} r={hi === i ? 5 : 3.5} fill={bg} stroke={s.color} strokeWidth="2" style={{ transition: 'r 150ms ease' }} />
+              ))}
+            </g>
+          );
+        })}
+        {ends.map(e => {
+          const dim = activeId != null && activeId !== e.id && !e.s.isTotal;
+          return (
+            <text key={e.id} x={e.x + 10} y={e.y + 4} fontSize="11.5" fontWeight={e.s.isTotal || activeId === e.id ? 700 : 600}
+              fill={e.s.isTotal ? t.ink : e.s.color} opacity={dim ? 0.35 : 1}>{e.s.short}</text>
+          );
+        })}
+        {xLabels.map((l, i) => (
+          <text key={i} x={X(i)} y={H - 8} fontSize="11" textAnchor="middle" fill={t.axis} fontWeight={hi === i ? 700 : 400}>{l}</text>
+        ))}
+        <rect x={padL - 30} y={padT} width={innerW + 60} height={innerH} fill="transparent" onPointerMove={onMove} onPointerLeave={onLeave} style={{ pointerEvents: 'all' }} />
+      </svg>
+      <ChartTip tip={tip} />
+    </div>
+  );
+}
+
 // ============ Barras apiladas (Fábricas: ingresos por área / expansión vs. rotación) ============
 // data: [{ x, parts: { [serie.key]: n } }]; series: [{ key, label, color }] de abajo hacia arriba.
 // Total arriba de cada barra y el valor de cada tramo adentro cuando entra. highlightKey atenúa
@@ -811,4 +898,4 @@ function StackedBarChart({ data, series, highlightKey, activeXs = [], onSelect, 
   );
 }
 
-Object.assign(window, { LineChart, BarChart, HBarChart, DonutChart, GroupedBarChart, PieChart, RotacionBars, PeopleRow, TrendArrow, StackedBarChart });
+Object.assign(window, { LineChart, BarChart, HBarChart, DonutChart, GroupedBarChart, PieChart, RotacionBars, RotacionLines, PeopleRow, TrendArrow, StackedBarChart });
