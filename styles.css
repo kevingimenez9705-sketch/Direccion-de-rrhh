@@ -1859,3 +1859,27 @@ a.export-opt, a.back-btn { text-decoration: none; }
 @media (max-width: 980px) {
   .fab-dual { grid-template-columns: 1fr; }
 }
+
+/* ── Rotación anual ── */
+.rotan-kpis { display: flex; justify-content: center; gap: 28px; flex-wrap: wrap; margin: 4px 0 6px; font-size: 12.5px; color: var(--text-3); }
+.rotan-kpis div { display: flex; align-items: baseline; gap: 6px; }
+.rotan-kpis strong { font-size: 18px; color: var(--text); }
+.rotan-kpis em { font-style: normal; font-size: 11.5px; }
+.rotan-legend { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.rotan-chip { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--text-2); font-size: 12px; font-weight: 600; cursor: pointer; }
+.rotan-chip:hover { border-color: var(--border-strong); }
+.rotan-chip.is-active { border-color: var(--text); color: var(--text); }
+.rotan-chip.is-total { cursor: default; }
+.rotan-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+.rotan-chip .rotan-dot { margin-right: 0; }
+.rotan-dash { display: inline-block; width: 16px; border-top: 2.5px dashed var(--text); }
+.rotan-table-wrap { overflow-x: auto; margin-top: 14px; }
+.rotan-table { width: 100%; border-collapse: collapse; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.rotan-table th, .rotan-table td { padding: 6px 10px; text-align: right; border-bottom: 1px solid var(--border); white-space: nowrap; }
+.rotan-table th { color: var(--text-3); font-weight: 600; font-size: 11.5px; }
+.rotan-table th:first-child, .rotan-table td:first-child { text-align: left; }
+.rotan-table tbody tr { cursor: pointer; }
+.rotan-table tbody tr:hover, .rotan-table tr.is-active { background: color-mix(in srgb, var(--text) 5%, transparent); }
+.rotan-table tr.is-total { cursor: default; font-weight: 700; }
+.rotan-table td.up { color: var(--viz-bad); }
+.rotan-table td.down { color: var(--viz-good); }
