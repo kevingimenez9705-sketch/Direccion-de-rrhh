@@ -675,10 +675,27 @@ function computeTop5(source, sectorId, monthKeys, bucketKey) {
 // se usa ese total — solo para la marca completa, sin detalle por local.
 // bucket: 'total' o el matchLabel de una gerencia. null = mes sin locales cargados.
 const ES_APERTURA = /^aper/i;
+// Desde noviembre 2026 el listado ya no marca los locales nuevos con "Aper": desde ese mes,
+// también cuenta como apertura un local que no aparece en ningún mes anterior (comparando el
+// nombre sin el prefijo "Aper", así un local que abrió como "Aper X" no se vuelve a contar).
+const APER_POR_LOCAL_NUEVO_DESDE = 'nov26';
+const nombreLocal = x => x.replace(/^aper\s*/i, '').trim().toLowerCase();
+function localesPrevios(sectorId, monthKey) {
+  const idx = window.MONTHS.findIndex(m => m.key === monthKey);
+  const vistos = new Set();
+  window.MONTHS.slice(0, Math.max(idx, 0)).forEach(m => (window.LOCALES_FULL?.[sectorId]?.[m.key]?.total || []).forEach(d => vistos.add(nombreLocal(d.x))));
+  return vistos;
+}
+function esApertura(sectorId, monthKey, x) {
+  if (ES_APERTURA.test(x)) return true;
+  const desde = window.MONTHS.findIndex(m => m.key === APER_POR_LOCAL_NUEVO_DESDE);
+  const idx = window.MONTHS.findIndex(m => m.key === monthKey);
+  return desde >= 0 && idx >= desde && !localesPrevios(sectorId, monthKey).has(nombreLocal(x));
+}
 function aperturasMes(sectorId, monthKey, bucket = 'total') {
   const porLocal = window.LOCALES_FULL?.[sectorId]?.[monthKey];
   if (!porLocal) return null;
-  const locales = (porLocal[bucket] || []).filter(d => ES_APERTURA.test(d.x)).sort((a, b) => b.y - a.y);
+  const locales = (porLocal[bucket] || []).filter(d => esApertura(sectorId, monthKey, d.x)).sort((a, b) => b.y - a.y);
   if (locales.length > 0) return { n: locales.reduce((a, d) => a + d.y, 0), locales, fuente: 'locales' };
   const informe = bucket === 'total' ? window.APERTURAS?.[sectorId]?.[monthKey] : null;
   if (informe != null) return { n: informe, locales: [], fuente: 'informe' };
