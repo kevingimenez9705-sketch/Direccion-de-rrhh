@@ -686,7 +686,7 @@ window.ROTACION = {
 
 // ─── FÁBRICAS (Recursos Humanos Soft) — ingresos por dirección y por mes ───
 // Fuente: "Resultados AGO / SEP - Fábrica" (Gerencia Soft) y "Datos Selección Fábrica Octubre",
-// Ene–Oct 2026. Por dirección: exp = ingresos por expansión de nómina, rot = ingresos por rotación
+// Ene–Oct 2026, y "Ingresos Noviembre" (Nov 2026). Por dirección: exp = ingresos por expansión de nómina, rot = ingresos por rotación
 // de personal (reemplazos). Desde octubre el informe viene por dirección; Ene–Sep se re-sumaron
 // desde las áreas del informe anterior: Logística → Supply Chain, Calidad → Calidad,
 // Mantenimiento + Fábricas + Admin → Producción (el detalle por área queda en el historial de git).
@@ -714,6 +714,7 @@ window.FABRICAS = {
     ago26: { produccion:{ exp:1, rot: 2 }, supply:{ exp: 1, rot:31 }, calidad:{ exp:0, rot:1 } },
     sep26: { produccion:{ exp:5, rot: 8 }, supply:{ exp: 0, rot:17 }, calidad:{ exp:0, rot:4 } },
     oct26: { produccion:{ exp:4, rot: 2 }, supply:{ exp: 2, rot:11 }, calidad:{ exp:0, rot:1 } },
+    nov26: { produccion:{ exp:0, rot: 5 }, supply:{ exp: 0, rot: 6 }, calidad:{ exp:0, rot:0 } },
   },
 };
 // Meses de Fábricas: los de window.MONTHS más los que Fábricas tenga y las marcas todavía no
@@ -743,7 +744,7 @@ window.SECTORS = [
   { id:'extremas',        group:'UNIDADES', name:'Extremas',         sub:'Operación logística y distribución',             accent:'cyan',   iconKey:'truck',     logo:'assets/extremas.png',            headerSub:'Operación logística y distribución · Altas May 2025–Nov 2026', tags:['2.084 altas en 2026','111 no presentes en 2026'] },
   // Fábricas: grupo propio (no entra en el resumen "ambas marcas" ni en los informes de las
   // marcas); se abre con su propia vista (fabricas.jsx) a partir de window.FABRICAS.
-  { id:'fabricas',        group:'FÁBRICAS', name:'Fábricas',         sub:'Recursos Humanos Soft · plantas productivas',    accent:'navy',   iconKey:'factory',   logo:'assets/fabricas/fabricas.png',   headerSub:'Recursos Humanos Soft · Ingresos Ene–Oct 2026', tags:(() => {
+  { id:'fabricas',        group:'FÁBRICAS', name:'Fábricas',         sub:'Recursos Humanos Soft · plantas productivas',    accent:'navy',   iconKey:'factory',   logo:'assets/fabricas/fabricas.png',   headerSub:'Recursos Humanos Soft · Ingresos Ene–Nov 2026', tags:(() => {
     let exp = 0, rot = 0;
     Object.values(window.FABRICAS.ingresos).forEach(m => Object.values(m).forEach(a => { exp += a.exp; rot += a.rot; }));
     return [`${exp + rot} ingresos en 2026`, `${rot} por rotación · ${exp} por expansión`];
