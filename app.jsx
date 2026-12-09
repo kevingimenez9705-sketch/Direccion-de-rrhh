@@ -60,7 +60,7 @@ function App() {
             </div>
           </div>
           <div className="topbar-actions">
-            <window.ExportButton monthIdx={marcasIdx} />
+            <window.ExportButton monthIdx={marcasIdx} fabIdx={monthIdx} />
             <button className="btn btn-ghost">{activeMonth.short.charAt(0) + activeMonth.short.slice(1).toLowerCase()} {activeMonth.year}</button>
           </div>
         </div>

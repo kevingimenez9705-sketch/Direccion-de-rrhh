@@ -21,7 +21,9 @@ function InformeMarca() {
             <span className="btn btn-ghost" title="Los datos son los del panel a esa fecha">Generado el {generado}</span>
           </div>
         </div>
-        <window.SectorView sector={sector} monthIdx={monthIdx} onMonthChange={setMonthIdx} />
+        {sector.id === 'fabricas'
+          ? <window.FabricaView sector={sector} monthIdx={monthIdx} onMonthChange={setMonthIdx} />
+          : <window.SectorView sector={sector} monthIdx={monthIdx} onMonthChange={setMonthIdx} />}
       </main>
     </div>
   );
