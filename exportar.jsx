@@ -680,11 +680,14 @@
     plugins: ['transform-class-properties', 'transform-object-rest-spread', 'transform-flow-strip-types'],
   }).code;
 
+  // Fábricas usa su propia vista (fabricas.jsx) y sus meses (window.MONTHS_FABRICAS): monthIdx es
+  // índice de esa lista. Se exporta el mes que muestra la vista (window.fabricasMes).
   async function exportarHtml(monthIdx, marcaId) {
-    const marca = window.SECTORS.find(s => s.group === 'UNIDADES' && s.id === marcaId);
+    const esFab = marcaId === 'fabricas';
+    const marca = window.SECTORS.find(s => (esFab ? s.group === 'FÁBRICAS' : s.group === 'UNIDADES') && s.id === marcaId);
     if (!marca) throw new Error('Marca desconocida: ' + marcaId);
     const id = marca.id;
-    const mesTxt = window.RRHH_CALC.mesLabelFor(window.MONTHS[monthIdx]);
+    const mesTxt = window.RRHH_CALC.mesLabelFor(esFab ? window.fabricasMes(monthIdx) : window.MONTHS[monthIdx]);
 
     // Solo lo de esta marca, como copia para no tocar los datos del panel.
     const solo = obj => JSON.parse(JSON.stringify(obj?.[id] != null ? { [id]: obj[id] } : {}));
@@ -699,6 +702,7 @@
       ROTACION: solo(window.ROTACION),
       SECTOR_DATA: solo(window.SECTOR_DATA),
       BAJAS_MENSUAL: {}, // es de la empresa total (ambas marcas): no va
+      ...(esFab ? { FABRICAS: window.FABRICAS, MONTHS_FABRICAS: window.MONTHS_FABRICAS } : {}),
     };
 
     // Logo y fotos adentro del archivo, achicados (mismos recortes que en el PPT).
@@ -710,7 +714,8 @@
     if (logoMarca) datos.SECTORS[0].logo = logoMarca.data;
     gerencias.forEach((g, i) => { if (fotos[i]) g.photo = fotos[i]; });
 
-    const [css, ...fuentes] = await Promise.all(['styles.css', ...FUENTES_HTML].map(f => leerTexto(f)));
+    const archivos = esFab ? [...FUENTES_HTML.slice(0, -1), 'fabricas.jsx', ...FUENTES_HTML.slice(-1)] : FUENTES_HTML;
+    const [css, ...fuentes] = await Promise.all(['styles.css', ...archivos].map(f => leerTexto(f)));
     const libs = await Promise.all(REACT_HTML.map(l => leerTexto(l.src, { integrity: l.sri }).then(
       scriptInline,
       () => `<script src="${l.src}" integrity="${l.sri}" crossorigin="anonymous"></script>`,
@@ -737,7 +742,7 @@ ${css}
 <div id="root"></div>
 ${libs.join('\n')}
 ${scriptInline(datosJs)}
-${fuentes.map((src, i) => scriptInline(compilar(src, FUENTES_HTML[i]))).join('\n')}
+${fuentes.map((src, i) => scriptInline(compilar(src, archivos[i]))).join('\n')}
 </body>
 </html>
 `;
@@ -746,7 +751,7 @@ ${fuentes.map((src, i) => scriptInline(compilar(src, FUENTES_HTML[i]))).join('\n
 
   // ── Botón de la barra superior: ver el informe como página (informe.html, general o por
   // marca con detalle por regional) y descargar el HTML interactivo de una sola marca ──
-  function ExportButton({ monthIdx }) {
+  function ExportButton({ monthIdx, fabIdx = monthIdx }) {
     const [abierto, setAbierto] = React.useState(false);
     const [estado, setEstado] = React.useState('idle'); // idle | busy | error
     const ref = React.useRef(null);
@@ -758,8 +763,11 @@ ${fuentes.map((src, i) => scriptInline(compilar(src, FUENTES_HTML[i]))).join('\n
         { id: 'general', titulo: 'Informe general', sub: 'Ambas marcas · totales', logo: 'assets/logo-equipo-seleccion.png' },
         ...marcas.map(s => ({ id: s.id, titulo: s.name, sub: 'Detalle por regional', logo: s.logo })),
       ] },
-      { formato: 'html', titulo: 'Descargar HTML interactivo · una marca', opciones:
-        marcas.map(s => ({ id: s.id, titulo: s.name, sub: 'Solo esta marca · se abre en el navegador', logo: s.logo })) },
+      { formato: 'html', titulo: 'Descargar HTML interactivo · una marca', opciones: [
+        ...marcas.map(s => ({ id: s.id, titulo: s.name, sub: 'Solo esta marca · se abre en el navegador', logo: s.logo })),
+        ...window.SECTORS.filter(s => s.id === 'fabricas').map(s => ({ id: s.id, titulo: s.name,
+          sub: `Ingresos por dirección · ${window.RRHH_CALC.mesLabelFor(window.fabricasMes(fabIdx))}`, logo: s.logo })),
+      ] },
     ];
     React.useEffect(() => {
       if (!abierto) return;
@@ -773,7 +781,7 @@ ${fuentes.map((src, i) => scriptInline(compilar(src, FUENTES_HTML[i]))).join('\n
       setAbierto(false);
       setEstado('busy');
       try {
-        await exportarHtml(monthIdx, id);
+        await exportarHtml(id === 'fabricas' ? fabIdx : monthIdx, id);
         setEstado('idle');
       } catch (e) {
         console.error(e);
